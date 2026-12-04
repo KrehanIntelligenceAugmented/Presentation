@@ -260,13 +260,6 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 .net .node.missing circle{stroke-dasharray:3 3;fill:#faf9f6}
 .net .center rect{transition:fill .6s}
 .net .center text{font:700 20px var(--sans);text-anchor:middle;dominant-baseline:middle}
-/* ladder */
-.ladder{display:grid;gap:8px}
-.ladder button{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
-.ladder button i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--off);font-size:13px}
-.ladder button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.ladder button[aria-pressed="true"] i{background:var(--y);color:var(--ink)}
-.ladder-info{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--off);font-size:14.5px}
 /* maturity */
 .mat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:14px 0 6px}
 .mat div{position:relative;height:56px;border-radius:6px;background:var(--off);font-size:10.5px;line-height:1.15;padding:6px 5px;display:flex;align-items:flex-end;text-align:left}
@@ -277,6 +270,9 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 .mat-ctl label{display:grid;grid-template-columns:150px 1fr 26px;gap:10px;align-items:center;font-size:14px}
 @media (max-width:520px){.mat-ctl label{grid-template-columns:1fr 26px}.mat-ctl label span:first-child{grid-column:1/-1}}
 .mat-ctl input{accent-color:var(--ink)}
+.mat-ctl .g-name{display:none;font-style:normal;font-size:12px;opacity:.7;grid-column:1/-1;margin-top:-4px}
+.dim-work{container-type:inline-size}
+@container (max-width:560px){.g-tick small{display:none}.dim-work .gauge:has(small){padding-bottom:6px}.mat-ctl .g-name{display:block}}
 .gap-note{margin-top:10px;font-weight:650}
 /* made → make */
 .mm{font-size:clamp(52px,8vw,110px);font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;display:inline-block;margin:.5em 0 10px}
@@ -332,11 +328,125 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 .note{font-size:12.5px;opacity:.65;margin-top:14px;line-height:1.45}
 
 /* ---------- 04 reflection ---------- */
-.pipe{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-top:34px}
-.pipe div{flex:1 1 150px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
-.pipe div b{display:block;font-size:28px;letter-spacing:-.02em}
-.pipe div span{font-size:12.5px;opacity:.7}
-.pipe div.h{background:var(--ink);color:#fff;border-color:var(--ink)}
+.h-de{display:block;font-family:var(--sans);font-style:normal;font-size:clamp(15px,1.5vw,19px);font-weight:500;letter-spacing:0;line-height:1.35;opacity:.62;margin-top:.55em;max-width:46ch}
+.ai-line{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.4;margin:0 0 10px;opacity:.85}
+/* pipeline 04 */
+.pipe{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:34px}
+.pl-line{position:absolute;left:4%;right:4%;top:58px;height:2px;background:linear-gradient(90deg,var(--line),#bcb7ab,var(--line));z-index:0;pointer-events:none}
+.pl-line i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#00c8e0;box-shadow:0 0 0 4px rgba(0,200,224,.18),0 0 14px 3px rgba(0,200,224,.55);animation:flowdot 4.8s linear infinite}
+@keyframes flowdot{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.pst{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px 14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s}
+.pst:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(0,0,0,.35)}
+.pst[aria-pressed="true"]{border-color:#00b8d4;box-shadow:0 0 0 3px rgba(0,200,224,.22),0 18px 34px -20px rgba(0,0,0,.4);transform:translateY(-4px)}
+.pst.h{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pst.h[aria-pressed="true"]{border-color:#00e5ff}
+.pst-n{font-size:10.5px;letter-spacing:.14em;font-weight:700;opacity:.45}
+.pst .cnt{font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pst.bump .cnt{animation:bump .6s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.25);color:#00a6c0}100%{transform:scale(1)}}
+.pst-l{font-weight:700;font-size:14px;line-height:1.25}
+.pst-s{font-size:12px;opacity:.65;line-height:1.3}
+.pv{display:flex;gap:3px;align-items:flex-end;min-height:34px}
+.pv i{display:block}
+.pv-chips i{width:12px;height:16px;border-radius:2px}
+.pv-dots i{width:12px;height:12px;border-radius:50%}
+.pv-dots em{font-style:normal;opacity:.4}
+.pv-dots i[class^="ty-"]{background:currentColor;box-shadow:0 0 0 2px rgba(255,255,255,.7) inset}
+.pv-bars i{width:10px;border-radius:2px 2px 0 0;transition:height .6s var(--ease)}
+.pv-sq i{width:14px;height:14px;border-radius:3px;background:rgba(255,255,255,.2)}
+.pv-sq i.q-decided{background:#5fbf7f}.pv-sq i.q-notyet{background:#e0a24a}
+.pipe.in .pst{animation:pstIn .7s var(--ease) both;animation-delay:calc(var(--d)*.12s)}
+@keyframes pstIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.pipe-detail{grid-column:1/-1;margin-top:6px;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line);animation:pstIn .45s var(--ease)}
+.pd-h{margin:0 0 12px;font-size:14.5px;opacity:.75}
+.pd-cards{display:flex;flex-wrap:wrap;gap:10px}
+.pd-cards .wcard{font-size:24px;cursor:pointer}
+.pd-rows{display:grid;gap:8px}
+.pd-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;text-align:left;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--off);color:var(--ink);cursor:pointer;transition:background .2s,transform .2s}
+.pd-row:hover{background:#fff;transform:translateX(3px)}
+.pd-row .wcard{font-size:13px;height:1.9em;font-weight:800;letter-spacing:.04em}
+.pd-row small{display:block;opacity:.65;font-size:12.5px;line-height:1.35}
+.pd-row b{font-size:14px}
+.pd-bar{height:10px;border-radius:999px;background:rgba(0,0,0,.06);overflow:hidden}
+.pd-bar i{display:block;height:100%;border-radius:999px;transition:width .8s var(--ease)}
+.pd-num{font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.pd-go{font-weight:700;opacity:.5;border:0;background:none;font-size:16px;cursor:pointer}
+.pd-dec{grid-template-columns:auto auto 1fr auto;cursor:default}
+.pd-gauge{position:relative;height:12px;border-radius:999px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 calc(100%/6 - 1px),transparent calc(100%/6 - 1px) calc(100%/6))}
+.pd-gauge i{position:absolute;top:50%}
+.pg-band{height:6px;margin-top:-3px;background:linear-gradient(90deg,rgba(192,131,43,.55),rgba(180,72,60,.55));border-radius:999px}
+.pg-t,.pg-a{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.pg-t{background:#fff;border:3px solid #5a8fc4}.pg-a{background:var(--y);border:3px solid var(--ink)}
+.lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.lg-t{border:2px solid #5a8fc4}.lg-a{background:var(--y);border:2px solid var(--ink)}
+.stp{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.stp:active{transform:scale(.95)}
+.stp.q-decided,.stp.st-done{background:#e3f1e7;border-color:#9fcdaf;color:#24603a}
+.stp.q-notyet,.stp.st-blocked{background:#f7ead6;border-color:#e2bd84;color:#7b5214}
+.stp.st-progress{background:#e3edf7;border-color:#a9c3de;color:#2a4f78}
+@media (max-width:900px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-line{display:none}.pst.h{grid-column:1/-1}.pd-dec{grid-template-columns:auto 1fr auto;}.pd-dec .pd-gauge{grid-column:1/-1;order:5}}
+/* team workspace in card panels */
+.dim-work{border-top:1px solid var(--line);background:linear-gradient(180deg,#f6f4ef,#fbfaf7);padding:clamp(18px,3vw,32px)}
+.wk-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:16px}
+.wk-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:start}
+@media (max-width:1050px){.wk-grid{grid-template-columns:1fr}}
+.wk-grid>*{min-width:0}
+.wk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.wk h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px}
+.wk-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+.wk-c{margin-left:auto;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--off)}
+.wk-q{margin:0 0 12px;opacity:.8}
+.wk .decision{margin-top:14px}
+.wk .st{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.wk textarea[data-dectext]{width:100%;min-height:64px}
+.wk-list{display:grid;gap:10px;margin-bottom:10px}
+.wk .anno{grid-template-columns:32px 1fr}
+.wk .anno .acts{grid-column:2}
+.wk-tasks{display:grid;gap:8px;margin-bottom:12px}
+.wk-task{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--off)}
+.wk-task b{display:block;font-size:14px;line-height:1.3}
+.wk-task small{opacity:.65;font-size:12px}
+.wk-task.new{animation:newRow 1.6s var(--ease)}
+@keyframes newRow{0%{background:#c8f3fa;transform:scale(.97)}100%{background:var(--off);transform:none}}
+.wk-task .av,.anno .av{width:30px;height:30px}
+.wk-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wk-form .full{grid-column:1/-1}
+.wk-form input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--off);font-size:14px;min-width:0}
+/* gauge */
+.gauge{padding:22px 8px 4px}
+.g-track{position:relative;height:12px;border-radius:999px;background:var(--off);box-shadow:inset 0 0 0 1px var(--line)}
+.g-band{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,rgba(192,131,43,.5),rgba(180,72,60,.55));transition:left .45s var(--ease),width .45s var(--ease)}
+.g-band.neg{background:linear-gradient(90deg,rgba(63,143,90,.45),rgba(63,143,90,.6))}
+.g-tick{position:absolute;top:-20px;transform:translateX(-50%);font-size:11px;text-align:center;opacity:.5;width:0;display:flex;flex-direction:column;align-items:center;white-space:nowrap;transition:opacity .3s}
+.g-tick small{position:absolute;top:34px;font-size:9.5px;line-height:1.1;white-space:normal;width:52px;opacity:.9}
+.g-tick.on-t,.g-tick.on-a{opacity:1;font-weight:800}
+.gauge:has(small) {padding-bottom:40px}
+.g-dot{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;transition:left .45s var(--ease);box-shadow:0 4px 10px -3px rgba(0,0,0,.35)}
+.g-t{background:#fff;border:4px solid #5a8fc4;z-index:2}
+.g-a{background:var(--y);border:4px solid var(--ink);z-index:3}
+.g-ends{display:flex;justify-content:space-between;font-size:11.5px;opacity:.6;margin-top:10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sw-t{border:3px solid #5a8fc4;background:#fff}.sw-a{border:3px solid var(--ink);background:var(--y)}
+.mat div.think{box-shadow:inset 0 -5px 0 #5a8fc4}
+#gapTask{margin-top:2px}
+#gapTask[hidden]{display:none}
+/* fact check */
+.fbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--off)}
+.fbar i{display:block;height:100%;transition:width .5s var(--ease)}
+.fb-fact{background:#5fbf7f}.fb-guess{background:#e0a24a}.fb-open{background:#b9b4a8}
+.fact-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fact-list li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--off);font-size:14.5px;line-height:1.35;border-left:4px solid #b9b4a8;transition:border-color .3s}
+.fact-list li.f-fact{border-left-color:#5fbf7f}.fact-list li.f-guess{border-left-color:#e0a24a}
+.fst{border:0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;min-width:84px}
+.f-fact .fst{background:#e3f1e7;color:#24603a}.f-guess .fst{background:#f7ead6;color:#7b5214}.f-open .fst{background:#e9e6df;color:#555}
+.fx{border:0;background:none;font-size:18px;opacity:.4;cursor:pointer}
+.fx:hover{opacity:.9}
+.fact-add{display:flex;gap:6px;margin-top:8px}
+.fact-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+@media (prefers-reduced-motion:reduce){.pl-line i{animation:none;display:none}.pipe.in .pst{animation:none}}
+
+
+
+
 .refl{display:grid;gap:16px;margin-top:30px}
 .refl-item{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:0;border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden}
 @media (max-width:820px){.refl-item{grid-template-columns:1fr}}
@@ -501,6 +611,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 .lb-syn{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-top:4px}
 .lb-count{font-size:12px;opacity:.6;margin-top:4px;font-variant-numeric:tabular-nums}
 .print-gallery{display:none}
+.p03{display:none}
 .ip-note{margin:18px 0 0;font-size:11px;letter-spacing:.08em;opacity:.5;line-height:1.5}
 .syn-note{margin:4px 0 0;opacity:.7}
 @media (max-width:640px){.lb-stage{gap:4px}.lb-nav{width:38px;height:38px;font-size:24px}.lb-figure img{max-height:62vh}}
@@ -528,6 +639,14 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
   .print-gallery{display:grid!important;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:6mm}
   .print-gallery figure{margin:0;break-inside:avoid}.print-gallery img{width:100%;height:auto;border-radius:4px}
   .print-gallery figcaption{font-size:8pt;opacity:.7;margin-top:2px}
+  .p03{display:block!important;margin-top:6mm}
+  .p03 .p3-cards{display:flex;gap:2.5mm;flex-wrap:wrap;margin-bottom:5mm}
+  .p03 .p3-cards span{font-family:var(--hand);font-size:17pt;padding:1mm 3mm;border-radius:2px;background:var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .p03 .p3-row{display:grid;grid-template-columns:30mm 1fr 52mm;gap:4mm;padding:3mm 0;border-top:1px solid #ccc;break-inside:avoid;font-size:9.5pt}
+  .p03 .p3-row b.w{display:inline-block;padding:0 2mm;border-radius:2px;background:var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .p03 .p3-bar{position:relative;height:2.2mm;border-radius:2mm;background:#eee;margin:2mm 0 1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .p03 .p3-bar i{position:absolute;top:0;bottom:0;border-radius:2mm;background:linear-gradient(90deg,#e7c86a,#c99a9a);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .p03 .p3-meta{font-size:8.5pt;opacity:.75}
   @page{size:A4;margin:14mm 13mm}
   body{background:#fff;color:#111;font-size:10.5pt}
   .top,.rail,.next,.ovl,.toast,.no-print,.btn,.toolbar,.anno-form,.quick,.anno .acts,.dim-nav,.cap-stage,.strip,.dec-stage,.prompt-head .row,.casc-tabs,#appendix .tools{display:none!important}
@@ -557,6 +676,9 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
   .lede{opacity:1}
   .dec-photo{max-width:120mm}
   .dim-panel:empty{display:none}
+  .pl-line{display:none}.pipe{grid-template-columns:repeat(5,1fr)!important;gap:3mm!important}.pst{break-inside:avoid;box-shadow:none!important;transform:none!important;animation:none!important;opacity:1!important;padding:10px!important}.pst.h{grid-column:auto!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pst[aria-pressed="true"]:not(.h){border-color:var(--line)!important}
+  .pst .cnt{font-size:0!important}.pst .cnt::after{content:attr(data-to);font-size:26pt}
+  .pv{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wcard,.refl-item .wcard{box-shadow:none!important;transform:none!important;filter:none!important}.pipe-detail{display:none}.wk-form,#gapTask,.fact-add,.fx{display:none!important}.h-de{opacity:.7}
   .grid2{grid-template-columns:1fr 1fr!important}
   .flow{grid-template-columns:1fr 1.25fr!important;gap:5mm!important}.flow>*{min-width:0}.flow .arr{display:none!important}.flow>.node:last-child{grid-column:1/-1}
   .model .chips span{background:#eee!important;color:#111}
@@ -630,7 +752,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 <section class="ch light" id="c01" data-title="Capture reality" aria-labelledby="h01">
   <div class="wrap">
     <p class="kicker reveal">Chapter 01 — Capture reality</p>
-    <h2 class="h-l reveal d1" id="h01">Before you leave the room, capture what happened.</h2>
+    <h2 class="h-l reveal d1" id="h01">Before you leave the room, capture what happened.<span class="h-de" lang="de">Bevor Sie den Raum verlassen: Halten Sie fest, was passiert ist.</span></h2>
     <div class="cap-stage" id="capStage" aria-label="Animation: a smartphone photographs the workshop pinboard and the photo becomes the input for the next step." role="img">
       <div class="cap-board"><img src="assets/scenes/opening.jpg" alt=""></div>
       <div class="phone"><div class="scr"><span class="mode">PHOTO</span><img src="assets/scenes/opening-small.jpg" alt=""><div class="grid3"></div><div class="shutter"></div><div class="flash"></div></div></div>
@@ -646,7 +768,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
     </div>
     <div class="grid2" style="margin-top:56px">
       <div class="reveal">
-        <p class="claim">The photograph is not the result. It is the input.</p>
+        <p class="claim">The photograph is not the result. It is the input.<span class="h-de" lang="de">Das Foto ist nicht das Ergebnis. Es ist der Ausgangspunkt.</span></p>
         <p class="sub">Capture the discussion before its context disappears.</p>
       </div>
       <div class="reveal d1">
@@ -664,7 +786,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 <section class="ch dark" id="c02" data-title="Create the master prompt" aria-labelledby="h02">
   <div class="wrap">
     <p class="kicker reveal">Chapter 02 — Create the master prompt</p>
-    <h2 class="h-l reveal d1" id="h02">Don’t ask AI for a strategy.<br><span class="serif" style="opacity:.85">Ask AI to challenge yours.</span></h2>
+    <h2 class="h-l reveal d1" id="h02">Don’t ask AI for a strategy.<br><span class="serif" style="opacity:.85">Ask AI to challenge yours.</span><span class="h-de" lang="de">Fragen Sie die KI nicht nach einer Strategie – lassen Sie Ihre hinterfragen.</span></h2>
     <div class="flow reveal d2" aria-label="Photograph and master prompt go to a frontier model of your choice, which returns a structured reflection document.">
       <div class="node">
         <h4>Human input</h4>
@@ -721,7 +843,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 <section class="ch light" id="c03" data-title="Deconstruct the obvious" aria-labelledby="h03">
   <div class="wrap">
     <p class="kicker reveal">Chapter 03 — Deconstruct the obvious</p>
-    <h2 class="h-l reveal d1" id="h03">What exactly do you mean by that?</h2>
+    <h2 class="h-l reveal d1" id="h03">What exactly do you mean by that?<span class="h-de" lang="de">Was genau meinen wir damit?</span></h2>
     <p class="lede reveal d2">
       <span lang="en">Seven cards, six questions nobody asked. Each word becomes a dimension of strategic reflection — the two “I” cards point to the same one.</span>
       <span lang="de">Sieben Kärtchen, sechs Fragen, die niemand gestellt hat. Jedes Wort wird zu einer Dimension strategischer Reflexion – die beiden „I“-Kärtchen verweisen auf dieselbe.</span>
@@ -732,6 +854,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
       <p class="dec-hint" id="decHint"><span lang="en">Tap a card to open its reflection space.</span><span lang="de">Tippen Sie auf ein Kärtchen, um den Reflexionsraum zu öffnen.</span></p>
     </div>
     <div class="dim-panel" id="dimPanel" aria-live="polite"></div>
+    <div class="p03" id="p03" aria-hidden="true"></div>
   </div>
   <button class="next" type="button" data-next aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
 </section>
@@ -740,13 +863,13 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 <section class="ch paper" id="c04" data-title="The human reflection loop" aria-labelledby="h04">
   <div class="wrap">
     <p class="kicker reveal">Chapter 04 — The human reflection loop</p>
-    <h2 class="h-l reveal d1" id="h04">AI challenges. Humans decide.</h2>
+    <h2 class="h-l reveal d1" id="h04">AI challenges. Humans decide.<span class="h-de" lang="de">Die KI hinterfragt. Menschen entscheiden.</span></h2>
     <p class="lede reveal d2">
-      <span lang="en">The deconstructed cards go back to the team. The AI output is not a verdict — it is a structured space for disagreement, evidence and decisions.</span>
-      <span lang="de">Die dekonstruierten Kärtchen gehen zurück ans Team. Der KI-Output ist kein Urteil – sondern ein strukturierter Raum für Widerspruch, Evidenz und Entscheidungen.</span>
+      <span lang="en">The deconstructed cards go back to the team. The AI output is not a verdict — it is a structured space for disagreement, evidence and decisions. Click a stage.</span>
+      <span lang="de">Die Kärtchen gehen zurück ans Team. Die KI liefert kein Urteil, sondern Fragen – das Team kommentiert, widerspricht, belegt und entscheidet. Klicken Sie auf eine Station.</span>
     </p>
     <div class="pipe reveal d2" id="pipe"></div>
-    <p class="small muted pres" style="margin-top:18px"><span lang="en">Switch to <b>Workshop</b> mode (top right) to add, edit and delete annotations and to document decisions.</span><span lang="de">Im <b>Workshop</b>-Modus (oben rechts) lassen sich Annotationen hinzufügen, bearbeiten und löschen sowie Entscheidungen dokumentieren.</span></p>
+    
     <div class="refl" id="refl"></div>
     <div class="toolbar ws">
       <span class="tiny muted"><span lang="en">Saved locally in this browser only. A local HTML file does not provide simultaneous multi-user collaboration — share state via JSON or the PDF.</span><span lang="de">Nur lokal in diesem Browser gespeichert. Eine lokale HTML-Datei ermöglicht keine gleichzeitige Mehrbenutzer-Zusammenarbeit – Stand per JSON oder PDF teilen.</span></span>
@@ -756,7 +879,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
       <button class="btn small" type="button" data-act="print">Print / PDF</button>
       <button class="btn small" type="button" data-act="reset"><span lang="en">Reset demo data</span><span lang="de">Demo-Daten zurücksetzen</span></button>
     </div>
-    <p class="claim reveal" style="margin-top:46px">Human judgement remains the final authority.</p>
+    <p class="claim reveal" style="margin-top:46px">Human judgement remains the final authority.<span class="h-de" lang="de">Das letzte Wort hat immer der Mensch.</span></p>
   </div>
   <button class="next" type="button" data-next aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
 </section>
@@ -765,7 +888,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 <section class="ch dark" id="c05" data-title="Assign ownership" aria-labelledby="h05">
   <div class="wrap">
     <p class="kicker reveal">Chapter 05 — From reflection to responsibility</p>
-    <h2 class="h-l reveal d1" id="h05">Nobody leaves the room without ownership.</h2>
+    <h2 class="h-l reveal d1" id="h05">Nobody leaves the room without ownership.<span class="h-de" lang="de">Niemand verlässt den Raum ohne Verantwortung.</span></h2>
     <div class="hand" id="handover" aria-label="Who received which card"></div>
     <div class="ready" id="ready" aria-live="polite"></div>
     <div class="ws">
@@ -774,7 +897,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
     </div>
     <div class="grid2" style="margin-top:64px">
       <p class="big-quote reveal">A task without ownership is another Post-it.</p>
-      <p class="claim reveal d1 serif" style="align-self:end;font-weight:400">Don’t end the meeting. Close the loop.</p>
+      <p class="claim reveal d1 serif" style="align-self:end;font-weight:400">Don’t end the meeting. Close the loop.<span class="h-de" lang="de">Nicht einfach das Meeting beenden – den Kreis schließen.</span></p>
     </div>
   </div>
   <button class="next" type="button" data-next aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
@@ -784,7 +907,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 <section class="ch light" id="c06" data-title="The next meeting" aria-labelledby="h06">
   <div class="wrap">
     <p class="kicker reveal">Chapter 06 — The next meeting</p>
-    <h2 class="h-l reveal d1" id="h06">The next meeting starts where the last one ended.</h2>
+    <h2 class="h-l reveal d1" id="h06">The next meeting starts where the last one ended.<span class="h-de" lang="de">Das nächste Meeting beginnt dort, wo das letzte aufgehört hat.</span></h2>
     <div class="mt-grid">
       <div>
         <div class="card-ui ws">
@@ -817,7 +940,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
 <section class="ch dark" id="c07" data-title="The change of pace" aria-labelledby="h07">
   <div class="wrap">
     <p class="kicker reveal">Chapter 07 — The change of pace</p>
-    <h2 class="h-l reveal d1" id="h07">Same people. Same room.<br><span class="serif">A different pace.</span></h2>
+    <h2 class="h-l reveal d1" id="h07">Same people. Same room.<br><span class="serif">A different pace.</span><span class="h-de" lang="de">Gleiche Menschen, gleicher Raum – ein anderes Tempo.</span></h2>
     <div class="pace">
       <div class="trad reveal">
         <h3>Traditional meeting</h3>
@@ -829,7 +952,7 @@ button.wcard:hover{transform:translateY(-4px) rotate(-1deg)}
         <p class="loopnote"><span lang="en">The value is not the seconds the model saves. It is the shorter path from discussion to decision, ownership and learning.</span><span lang="de">Der Mehrwert liegt nicht in den Sekunden, die das Modell spart, sondern im kürzeren Weg von der Diskussion zu Entscheidung, Verantwortung und Lernen.</span></p>
       </div>
     </div>
-    <p class="claim reveal" style="margin-top:60px;max-width:22ch">The speed of AI matters less than the speed of organisational learning.</p>
+    <p class="claim reveal" style="margin-top:60px;max-width:22ch">The speed of AI matters less than the speed of organisational learning.<span class="h-de" lang="de">Wichtiger als das Tempo der KI ist das Lerntempo der Organisation.</span></p>
     <details class="ws" style="margin-top:40px" open>
       <summary class="disc"><span lang="en">How to evaluate this method</span><span lang="de">Wie die Methode evaluiert werden kann</span></summary>
       <div class="evals" id="evals"></div>
@@ -1019,37 +1142,45 @@ const CARDS = [
 ];
 const L = (en,de)=>({en,de});
 const DIMS = {
- i:{n:1,word:"I",col:"p",title:"Identity, ownership and legitimacy",lead:L("Who is I?","Wer ist eigentlich I?"),
-   ai:L("“I” hides who decided, who is affected and who owns the outcome.","„I“ verdeckt, wer entschieden hat, wer betroffen ist und wem das Ergebnis gehört."),
-   qs:[L("Who is I?","Wer ist I?"),L("Who is we?","Wer ist wir?"),L("Who has the mandate to decide?","Wer hat das Mandat zu entscheiden?"),L("Who is affected by the decision?","Wer ist von der Entscheidung betroffen?"),L("Who needs to be involved?","Wer muss eingebunden werden?"),L("Who owns the outcome?","Wem gehört das Ergebnis?"),L("Is there genuine alignment or merely apparent consensus?","Gibt es echte Übereinstimmung oder nur scheinbaren Konsens?"),L("Which stakeholders are missing?","Welche Stakeholder fehlen?"),L("Who is accountable for the consequences?","Wer verantwortet die Konsequenzen?")],
-   methods:["Stakeholder mapping","RACI","RAPID decision roles","Governance & decision rights"],
-   tf:["individual conviction","collective accountability"]},
- think:{n:2,word:"think",col:"y",title:"The epistemic check",lead:L("Do we know, or do we think we know?","Wissen wir es – oder glauben wir es zu wissen?"),
-   ai:L("“Think” marks a belief. Which parts are assumption, which are evidence?","„Think“ markiert eine Überzeugung. Was davon ist Annahme, was Evidenz?"),
-   qs:[L("Is this an assumption or a validated finding?","Ist das eine Annahme oder ein validierter Befund?"),L("What evidence supports our position?","Welche Evidenz stützt unsere Position?"),L("What would falsify our assumption?","Was würde unsere Annahme widerlegen?"),L("Are we experiencing confirmation bias?","Unterliegen wir einem Bestätigungsfehler?"),L("Which perspectives are missing?","Welche Perspektiven fehlen?"),L("What do we know, and what do we merely believe?","Was wissen wir – und was glauben wir nur?"),L("What uncertainties are we ignoring?","Welche Unsicherheiten ignorieren wir?"),L("Which assumptions need to be tested before we proceed?","Welche Annahmen müssen wir testen, bevor wir weitermachen?")],
-   methods:["Evidence-informed decision-making","Assumption mapping","Pre-mortem analysis","Cognitive debiasing","Hypothesis testing"],
-   tf:["confidence","evidence"]},
- have:{n:3,word:"have",col:"b",title:"Reality and maturity check",lead:L("Do we actually have something?","Haben wir tatsächlich bereits etwas geschaffen?"),
-   ai:L("“Have” claims possession. What exists — and what only exists as intention?","„Have“ behauptet Besitz. Was existiert – und was nur als Absicht?"),
-   qs:[L("What is the current state?","Was ist der aktuelle Stand?"),L("What has already been achieved?","Was wurde bereits erreicht?"),L("What exists only as an intention?","Was existiert nur als Absicht?"),L("What has been validated?","Was wurde validiert?"),L("What remains unresolved?","Was ist noch ungeklärt?"),L("What evidence demonstrates progress?","Welche Evidenz belegt Fortschritt?"),L("Where is the gap between aspiration and reality?","Wo liegt die Lücke zwischen Anspruch und Realität?"),L("Are the required capabilities already available?","Sind die nötigen Fähigkeiten bereits vorhanden?"),L("What is our actual level of maturity?","Wie hoch ist unser tatsächlicher Reifegrad?")],
-   methods:["Current state assessment","Gap analysis","Maturity assessment","Baseline measurement"],
-   tf:["perceived progress","demonstrated progress"]},
- make:{n:4,word:"made",col:"y",title:"Strategy as an active process",lead:L("How can we actually make a strategy?","Wie entwickeln wir tatsächlich eine Strategie?"),
-   ai:L("“Made” claims completion. Strategy is an ongoing act of choosing, testing and learning.","„Made“ behauptet Abschluss. Strategie ist fortlaufendes Wählen, Testen und Lernen."),
-   qs:[L("What problem are we solving?","Welches Problem lösen wir?"),L("What is our desired outcome?","Welches Ergebnis wollen wir erreichen?"),L("What are our strategic choices?","Was sind unsere strategischen Entscheidungen?"),L("What capabilities do we need?","Welche Fähigkeiten brauchen wir?"),L("What are our constraints?","Was sind unsere Rahmenbedingungen?"),L("What are we deliberately not doing?","Was tun wir bewusst nicht?"),L("How will we measure success?","Wie messen wir Erfolg?"),L("How will we learn and adapt?","Wie lernen und passen wir uns an?"),L("What resources are required?","Welche Ressourcen sind erforderlich?"),L("What are the fundamental pillars of our strategy?","Was sind die tragenden Säulen unserer Strategie?")],
-   methods:["Playing to Win: Strategy Choice Cascade","PDCA / PDSA","OKR","Theory of Change","Design Thinking","Continuous improvement"],
-   tf:["claiming completion","enabling creation"]},
- a:{n:5,word:"a",col:"g",title:"Strategic clarity and coherence",lead:L("A strategy? The strategy? Several strategies?","Eine Strategie? Die Strategie? Mehrere Strategien?"),
-   ai:L("“A” suggests one coherent whole. Is it one strategy — or a collection of initiatives?","„A“ suggeriert ein kohärentes Ganzes. Ist es eine Strategie – oder eine Sammlung von Initiativen?"),
-   qs:[L("Is this one strategy or a collection of initiatives?","Ist das eine Strategie oder eine Sammlung von Initiativen?"),L("Are we pursuing competing objectives?","Verfolgen wir konkurrierende Ziele?"),L("Are our priorities coherent?","Sind unsere Prioritäten kohärent?"),L("What is our overarching strategic direction?","Was ist unsere übergeordnete strategische Richtung?"),L("Which initiatives contribute to that direction?","Welche Initiativen tragen zu dieser Richtung bei?"),L("Which initiatives should be discontinued?","Welche Initiativen sollten beendet werden?"),L("What are the trade-offs?","Was sind die Zielkonflikte?"),L("Where do we need greater clarity?","Wo brauchen wir mehr Klarheit?"),L("Are our resources aligned with our priorities?","Sind unsere Ressourcen auf unsere Prioritäten ausgerichtet?"),L("Are different departments pursuing conflicting strategies?","Verfolgen Bereiche widersprüchliche Strategien?"),L("How do individual initiatives contribute to the overall direction?","Wie tragen einzelne Initiativen zur Gesamtrichtung bei?")],
-   methods:["Strategic alignment","Portfolio management","Prioritisation matrix","Strategy maps","Playing to Win","Strategic trade-offs"],
-   tf:["scattered initiatives","strategic coherence"]},
- strategy:{n:6,word:"strategy.",col:"p",title:"Define what strategy actually is",lead:L("Is it really a strategy?","Ist es wirklich eine Strategie?"),
-   ai:L("“Strategy” is the most-used and least-defined word on the board.","„Strategy“ ist das meistgenutzte und am wenigsten definierte Wort auf der Pinnwand."),
-   qs:[L("What is the actual strategic challenge (diagnosis)?","Was ist die eigentliche strategische Herausforderung (Diagnose)?"),L("Which overall approach do we choose (guiding policy)?","Welchen übergeordneten Handlungsansatz wählen wir (Guiding Policy)?"),L("Which coordinated actions implement it (coherent actions)?","Welche abgestimmten Maßnahmen setzen ihn um (Coherent Actions)?"),L("Which trade-offs have we accepted?","Welche Trade-offs haben wir akzeptiert?"),L("How are objectives linked to measurable results?","Wie sind Ziele mit messbaren Ergebnissen verbunden?"),L("Against what do we benchmark — and is the reference legitimate?","Woran messen wir uns – und ist der Vergleich legitim?")],
-   methods:["Rumelt: strategy kernel","Porter: choices & trade-offs","Balanced Scorecard / Strategy Maps","Benchmarking (EFQM, APQC)","McKinsey 7-S"],
-   tf:["strategic vocabulary","strategic substance"]}
+ i:{n:1,word:"I",col:"p",title:L("Roles, mandate and ownership","Rollen, Auftrag und Verantwortung"),lead:L("Who is “I”?","Wer ist eigentlich „I“?"),
+   ai:L("“I” hides who decided, who is affected and who is responsible for the result.","„I“ verdeckt, wer entschieden hat, wen es betrifft und wer für das Ergebnis verantwortlich ist."),
+   qs:[L("Who is “I” — one person, the board, a department?","Wer ist „I“ – eine Person, die Geschäftsführung, eine Abteilung?"),L("Who is “we” here?","Wer ist hier „wir“?"),L("Who may decide this — who has the mandate?","Wer darf das entscheiden – wer hat den Auftrag?"),L("Who is affected — patients, staff, partners?","Wen betrifft es – Patient:innen, Mitarbeitende, Partner?"),L("Who must be on board — e.g. physicians, nursing, works council?","Wer muss mit ins Boot – z. B. Ärzteschaft, Pflege, Betriebsrat?"),L("Who is responsible for the result?","Wer ist für das Ergebnis verantwortlich?"),L("Do we really agree — or are we just nodding?","Sind wir uns wirklich einig – oder nicken wir nur?"),L("Who is missing in the room?","Wer fehlt im Raum?")],
+   methods:[L("Stakeholder analysis","Stakeholder-Analyse"),L("RACI — who does what?","RACI – wer macht was?"),L("Clarify decision rights","Entscheidungsrechte klären"),L("Catchball — agree goals together","Catchball – Ziele gemeinsam abstimmen")],
+   tf:[L("individual conviction","persönlicher Überzeugung"),L("shared responsibility","gemeinsamer Verantwortung")],
+   gauge:{q:L("How clear are mandate, roles and responsibility?","Wie klar sind Auftrag, Rollen und Verantwortung?"),lo:L("unclear","unklar"),hi:L("clearly settled","klar geregelt")}},
+ think:{n:2,word:"think",col:"y",title:L("Facts or assumptions?","Fakten oder Vermutungen?"),lead:L("Do we know it — or do we just believe it?","Wissen wir es – oder glauben wir es nur?"),
+   ai:L("“Think” marks an opinion. What is backed by data — and what is a guess?","„Think“ markiert eine Meinung. Was ist mit Daten belegt – und was ist eine Vermutung?"),
+   qs:[L("Is this a fact or an assumption?","Ist das ein Fakt oder eine Vermutung?"),L("Which figures or data support it?","Welche Zahlen oder Daten stützen das?"),L("Have we seen it on site — on the ward, in the OR, in the ED (Gemba)?","Haben wir es vor Ort gesehen – auf Station, im OP, in der Notaufnahme (Gemba)?"),L("What would have to happen for us to be wrong?","Was müsste passieren, damit wir falsch liegen?"),L("Are we only looking for what proves us right?","Suchen wir nur nach dem, was uns recht gibt?"),L("Whose view is missing — patients, nursing, administration?","Wessen Sicht fehlt – Patient:innen, Pflege, Verwaltung?"),L("What do we need to test before we invest?","Was müssen wir testen, bevor wir investieren?")],
+   methods:[L("Gemba — go and see","Gemba – vor Ort nachsehen"),L("Make assumptions visible","Annahmen sichtbar machen"),L("Pre-mortem","Pre-Mortem (Vorab-Fehleranalyse)"),L("Key figures instead of gut feeling","Kennzahlen statt Bauchgefühl")],
+   tf:[L("confidence","Gewissheit"),L("evidence","belegtem Wissen")],
+   gauge:{q:L("How well are our statements backed by data?","Wie gut sind unsere Aussagen mit Daten belegt?"),lo:L("gut feeling","Bauchgefühl"),hi:L("backed by data","mit Daten belegt")}},
+ have:{n:3,word:"have",col:"b",title:L("Where do we really stand?","Wo stehen wir wirklich?"),lead:L("Do we actually have something already?","Haben wir tatsächlich schon etwas?"),
+   ai:L("“Have” claims we already own something. What really exists — and what is only planned?","„Have“ behauptet, wir hätten schon etwas. Was gibt es wirklich – und was ist nur geplant?"),
+   qs:[L("What is the current state — in figures?","Wie ist der Ist-Stand – in Zahlen?"),L("What have we really achieved?","Was haben wir wirklich erreicht?"),L("What exists only on paper?","Was existiert nur auf dem Papier?"),L("What has been tried in practice?","Was wurde in der Praxis erprobt?"),L("What is still open?","Was ist noch offen?"),L("Which key figures show progress?","An welchen Kennzahlen sehen wir Fortschritt?"),L("Where is the gap between target and actual?","Wo ist die Lücke zwischen Soll und Ist?"),L("Do we have the people and skills we need?","Haben wir die nötigen Leute und Fähigkeiten?")],
+   methods:[L("Current-state analysis","Ist-Analyse"),L("Target vs. actual","Soll-Ist-Vergleich"),L("Maturity level","Reifegrad"),L("Measure the baseline","Ausgangswerte messen"),L("Shopfloor board","Shopfloor-Board")],
+   tf:[L("perceived progress","gefühltem Fortschritt"),L("demonstrated progress","belegtem Fortschritt")],
+   gauge:{q:L("How mature is what we have?","Wie reif ist das, was wir haben?"),lo:L("idea","Idee"),hi:L("measured impact","gemessene Wirkung")}},
+ make:{n:4,word:"made",col:"y",title:L("Strategy is ongoing work","Strategie ist laufende Arbeit"),lead:L("How do we actually make a strategy?","Wie machen wir tatsächlich Strategie?"),
+   ai:L("“Made” claims it is finished. Strategy is ongoing: decide, try, check, improve.","„Made“ behauptet, es sei fertig. Strategie ist laufende Arbeit: entscheiden, ausprobieren, prüfen, verbessern."),
+   qs:[L("Which problem do we want to solve?","Welches Problem wollen wir lösen?"),L("What should be better in 12 months — for patients and staff?","Was soll in 12 Monaten besser sein – für Patient:innen und Mitarbeitende?"),L("What do we choose — and what do we deliberately not do?","Wofür entscheiden wir uns – und was lassen wir bewusst?"),L("Which skills and resources do we need?","Welche Fähigkeiten und Ressourcen brauchen wir?"),L("What limits us — budget, staff, regulation?","Was begrenzt uns – Budget, Personal, Vorgaben?"),L("How do we measure success?","Woran messen wir Erfolg?"),L("Where do we start small (pilot)?","Wo fangen wir klein an (Pilot)?"),L("When do we check and adjust (PDCA)?","Wann prüfen und justieren wir (PDCA)?")],
+   methods:[L("PDCA cycle","PDCA-Zyklus"),L("Kaizen / continuous improvement","Kaizen / KVP"),L("A3 report","A3-Report"),L("Playing to Win (choice cascade)","Playing to Win (Entscheidungskaskade)"),L("OKR — objectives & key results","OKR – Ziele & Schlüsselergebnisse")],
+   tf:[L("“made” — finished","„fertig gemacht“"),L("“make” — ongoing","laufendem Gestalten")],
+   gauge:{q:L("How well does our improvement cycle (PDCA) run?","Wie gut läuft unser Verbesserungskreislauf (PDCA)?"),lo:L("one-off retreat","einmalige Klausur"),hi:L("regular PDCA cycle","regelmäßiger PDCA-Zyklus")}},
+ a:{n:5,word:"a",col:"g",title:L("One direction instead of many projects","Eine Richtung statt vieler Projekte"),lead:L("A strategy? The strategy? Several strategies?","Eine Strategie? Die Strategie? Mehrere Strategien?"),
+   ai:L("“A” suggests one whole. Is it one direction — or a collection of projects?","„A“ suggeriert ein Ganzes. Ist es eine Richtung – oder eine Sammlung von Projekten?"),
+   qs:[L("Is this one strategy or a list of projects?","Ist das eine Strategie oder eine Projektliste?"),L("Do our goals compete with each other?","Konkurrieren unsere Ziele miteinander?"),L("What is our common direction?","Was ist unsere gemeinsame Richtung?"),L("Which projects contribute to it — which don’t?","Welche Projekte zahlen darauf ein – welche nicht?"),L("What do we stop?","Was hören wir auf?"),L("Where do goals conflict — and how do we decide?","Wo gibt es Zielkonflikte – und wie entscheiden wir?"),L("Do money and staff follow our priorities?","Folgen Geld und Personal unseren Prioritäten?"),L("Do departments pull in different directions?","Ziehen Abteilungen in unterschiedliche Richtungen?")],
+   methods:[L("Hoshin Kanri — break strategy down","Hoshin Kanri – Strategie herunterbrechen"),L("Prioritisation matrix","Priorisierungsmatrix"),L("Portfolio: continue or stop","Portfolio: weiterführen oder stoppen"),L("Strategy map","Strategy Map")],
+   tf:[L("scattered projects","verstreuten Projekten"),L("one clear direction","einer klaren Richtung")],
+   gauge:{q:L("How well do our projects fit together?","Wie gut passen unsere Projekte zusammen?"),lo:L("many separate projects","viele Einzelprojekte"),hi:L("one clear direction","eine klare Richtung")}},
+ strategy:{n:6,word:"strategy.",col:"p",title:L("Is it really a strategy?","Ist es wirklich eine Strategie?"),lead:L("What do we actually mean by “strategy”?","Was meinen wir eigentlich mit „Strategie“?"),
+   ai:L("“Strategy” is the most-used and least-defined word on the board.","„Strategy“ ist das meistgenutzte und am wenigsten geklärte Wort auf der Pinnwand."),
+   qs:[L("What is the real problem (diagnosis)?","Was ist das eigentliche Problem (Diagnose)?"),L("Which basic approach do we choose (guiding policy)?","Welchen Grundansatz wählen wir (Leitlinie)?"),L("Which concrete measures fit together (coherent actions)?","Welche konkreten Maßnahmen greifen ineinander (abgestimmte Maßnahmen)?"),L("What do we consciously give up?","Worauf verzichten wir bewusst?"),L("How are goals linked to measurable key figures?","Wie hängen Ziele mit messbaren Kennzahlen zusammen?"),L("What do we compare ourselves with — and is the comparison fair?","Womit vergleichen wir uns – und ist der Vergleich fair?")],
+   methods:[L("Strategy kernel (Rumelt)","Strategie-Kern (Rumelt)"),L("Porter: choose what not to do","Porter: bewusst verzichten"),L("Balanced Scorecard","Balanced Scorecard"),L("Benchmarking (EFQM)","Benchmarking (EFQM)")],
+   tf:[L("strategic vocabulary","Strategie-Vokabular"),L("strategic substance","Strategie-Substanz")],
+   gauge:{q:L("How complete is our strategy?","Wie vollständig ist unsere Strategie?"),lo:L("buzzwords","Schlagworte"),hi:L("diagnosis, policy, actions","Diagnose, Leitlinie, Maßnahmen")}}
 };
+const MAT_LEVELS=[L("Idea","Idee"),L("Hypothesis","Hypothese"),L("Concept","Konzept"),L("Pilot","Pilot"),L("Proven approach","Erprobter Ansatz"),L("Roll-out","Umsetzung"),L("Measured impact","Gemessene Wirkung")];
+const FACT_ST={guess:L("Assumption","Vermutung"),fact:L("Backed by data","Belegt"),open:L("Unclear","Unklar")};
 const DIM_ORDER = ["i","think","have","make","a","strategy"];
 const AGENDA_ORDER = ["have","make","think","i","a","strategy"];
 const DIM_LABEL = {i:"I",think:"THINK",have:"HAVE",make:"MAKE",a:"A",strategy:"STRATEGY"};
@@ -1089,6 +1220,13 @@ function demoState(){
     ],
     meeting:{date:"2027-01-12",time:"09:00",dur:120,loc:"Room 3.14",ins:""},
     maturity:{think:5,act:3},
+    gauge:{i:{think:5,act:3},think:{think:6,act:3},have:{think:5,act:3},make:{think:5,act:2},a:{think:4,act:2},strategy:{think:6,act:2}},
+    facts:[
+      {id:"f1",text:"Die Wartezeiten in der Notaufnahme sind zu lang.",st:"fact",demo:true},
+      {id:"f2",text:"Die Mitarbeitenden stehen hinter der Digitalisierung.",st:"guess",demo:true},
+      {id:"f3",text:"Wir haben genug Pflegepersonal für das neue Versorgungskonzept.",st:"open",demo:true},
+      {id:"f4",text:"Die Patientenzufriedenheit ist gestiegen.",st:"guess",demo:true}
+    ],
     kernel:{diag:"",pol:"",act:""}
   };
 }
@@ -1097,8 +1235,16 @@ function demoState(){
 const KEY="krehan-ia-state-v1", PREF="krehan-ia-prefs-v1";
 let S, storageOK=true;
 function load(){
-  try{ const raw=localStorage.getItem(KEY); S = raw? Object.assign(demoState(), JSON.parse(raw)) : demoState(); }
+  try{ const raw=localStorage.getItem(KEY); S = raw? migrate(Object.assign(demoState(), JSON.parse(raw))) : demoState(); }
   catch(e){ storageOK=false; S=demoState(); }
+}
+function migrate(st){
+  const dg=demoState().gauge;
+  st.gauge=Object.assign({},dg,st.gauge||{});
+  if(st.maturity&&!(st.gauge&&st.gauge._m)) st.gauge.have={think:+st.maturity.think||5,act:+st.maturity.act||3};
+  st.gauge._m=1;
+  if(!Array.isArray(st.facts)) st.facts=demoState().facts;
+  return st;
 }
 let saveT;
 function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storageOK=false;} },150); }
@@ -1197,6 +1343,7 @@ function initReveal(){
   once($("#capStage"),runCapture,.45);
   once($("#decStage"),detachCards,.45);
   once($("#handover"),()=>$("#handover").classList.add("in"),.3);
+  once($("#pipe"),countUp,.3);
   once($("#tf"),runTransform,.5);
 }
 
@@ -1235,7 +1382,7 @@ async function copyText(txt){
 /* ============================================================ 03 deconstruct */
 let selDim=null, detached=false;
 function buildCards(){
-  $("#decRow").innerHTML=CARDS.map((c,i)=>`<button type="button" class="wcard" data-col="${c.col}" data-card="${c.id}" data-dim="${c.dim}" aria-label="${esc(c.w)} – ${esc(DIMS[c.dim].title)}">${esc(c.w)}<span class="n" aria-hidden="true">${DIMS[c.dim].n}</span></button>`).join("");
+  $("#decRow").innerHTML=CARDS.map((c,i)=>`<button type="button" class="wcard" data-col="${c.col}" data-card="${c.id}" data-dim="${c.dim}" aria-label="${esc(c.w)} – ${esc(t(DIMS[c.dim].title))}">${esc(c.w)}<span class="n" aria-hidden="true">${DIMS[c.dim].n}</span></button>`).join("");
   $$("#decRow .wcard").forEach(b=>b.addEventListener("click",()=>{ if(!detached) detachCards(true); openDim(b.dataset.dim,true); }));
 }
 function placeOnPhoto(){
@@ -1269,52 +1416,143 @@ function openDim(d,scroll){
 }
 function renderDim(){
   const P=$("#dimPanel"); if(!selDim){P.innerHTML="";return;}
-  const D=DIMS[selDim], idx=DIM_ORDER.indexOf(selDim);
+  const D=DIMS[selDim], idx=DIM_ORDER.indexOf(selDim), de=lang()==="de";
   const prev=DIM_ORDER[(idx+5)%6], next=DIM_ORDER[(idx+1)%6];
-  const ws=document.body.dataset.mode==="workshop";
   P.innerHTML=`
   <div class="dim-head">
     <span class="wcard" data-col="${D.col}">${selDim==="make"?"made → make":esc(D.word)}</span>
-    <div><p class="kicker" style="margin:0 0 6px">Dimension ${D.n} / 6</p><h3>${esc(D.title)}</h3><p class="q">${bi(D.lead)}</p></div>
-    <div class="dim-nav"><button class="btn small" type="button" data-dim-go="${prev}" aria-label="Previous dimension">←</button><button class="btn small" type="button" data-dim-go="${next}" aria-label="Next dimension">→</button></div>
+    <div><p class="kicker" style="margin:0 0 6px">${de?"Kärtchen-Dimension":"Dimension"} ${D.n} / 6</p><h3>${esc(t(D.title))}</h3><p class="q">${esc(t(D.lead))}</p></div>
+    <div class="dim-nav"><button class="btn small" type="button" data-dim-go="${prev}" aria-label="${de?"Vorherige Dimension":"Previous dimension"}">←</button><button class="btn small" type="button" data-dim-go="${next}" aria-label="${de?"Nächste Dimension":"Next dimension"}">→</button></div>
   </div>
   <div class="dim-body">
     <div>${visual(selDim)}
-      <div class="transform-line"><span>From ${esc(D.tf[0])}</span><span class="arrow">→</span><span>to ${esc(D.tf[1])}.</span></div>
+      <div class="transform-line"><span>${de?"Von":"From"} ${esc(t(D.tf[0]))}</span><span class="arrow">→</span><span>${de?"zu":"to"} ${esc(t(D.tf[1]))}.</span></div>
     </div>
     <div>
-      <p class="sect-t">AI reflection · ${bi(L("questions","Fragen"))}</p>
-      <details ${ws?"open":""} data-ws-open><summary class="disc">${bi(L(`${D.qs.length} reflection questions`,`${D.qs.length} Reflexionsfragen`))}</summary>
+      <p class="sect-t">${bi(L("AI reflection · questions","KI-Reflexion · Fragen"))}</p>
+      <p class="ai-line">${esc(t(D.ai))}</p>
+      <details open><summary class="disc">${bi(L(`${D.qs.length} reflection questions`,`${D.qs.length} Reflexionsfragen`))}</summary>
         <ul class="qlist">${D.qs.map(q=>`<li>${esc(t(q))}${lang()==="en"?`<small>${esc(q.de)}</small>`:""}</li>`).join("")}</ul>
       </details>
-      <p class="sect-t">${bi(L("Methodological references","Methodische Referenzen"))}</p>
-      <div class="methods">${D.methods.map(m=>`<span>${esc(m)}</span>`).join("")}</div>
-      <p class="note">${bi(L("Questions are prompts for human reflection, generated as a demonstration — not an AI verdict.","Die Fragen sind Impulse für menschliche Reflexion, als Demonstration erzeugt – kein KI-Urteil."))}</p>
+      <p class="sect-t">${bi(L("Methods that help","Methoden, die helfen"))}</p>
+      <div class="methods">${D.methods.map(m=>`<span>${esc(t(m))}</span>`).join("")}</div>
+      <p class="note">${bi(L("The questions are prompts for the team, generated as a demonstration — not an AI verdict.","Die Fragen sind Impulse für das Team, als Demonstration erzeugt – kein KI-Urteil."))}</p>
     </div>
-  </div>`;
+  </div>
+  <div class="dim-work" id="dimWork"></div>`;
+  renderWork();
   wireDim(selDim);
+}
+/* --- team workspace inside every card panel: position, annotations, decision, tasks --- */
+const EDIT={refl:null,work:null};
+let workPrefill="";
+function gapText(g,de){
+  return g>0 ? (de?`Lücke: ${g} Stufe${g>1?"n":""} zwischen Wahrnehmung und Wirklichkeit.`:`Gap: ${g} level${g>1?"s":""} between perception and reality.`)
+    : g<0 ? (de?"Wir sind weiter, als wir glauben – das sollten wir belegen.":"We are further than we think — document it.")
+    : (de?"Wahrnehmung und Wirklichkeit decken sich – woran sehen wir das?":"Perception matches reality — based on what evidence?");
+}
+function gaugeHTML(d){
+  const D=DIMS[d], g=S.gauge[d], de=lang()==="de";
+  return `<div class="gauge" id="gauge">
+    <div class="g-track"><div class="g-band"></div>${[1,2,3,4,5,6,7].map(i=>`<span class="g-tick" style="left:${(i-1)/6*100}%"><b>${i}</b>${d==="have"?`<small>${esc(t(MAT_LEVELS[i-1]))}</small>`:""}</span>`).join("")}
+      <i class="g-dot g-t" title="${de?"Wo wir glauben zu stehen":"Where we think we are"}"></i><i class="g-dot g-a" title="${de?"Wo wir tatsächlich stehen":"Where we actually are"}"></i></div>
+    ${d==="have"?"":`<div class="g-ends"><span>1 · ${esc(t(D.gauge.lo))}</span><span>7 · ${esc(t(D.gauge.hi))}</span></div>`}
+  </div>
+  <div class="mat-ctl">
+    <label><span><i class="sw sw-t"></i>${bi(L("Where we think we are","Wo wir glauben zu stehen"))}</span><input type="range" min="1" max="7" step="1" data-g="think" value="${g.think}" aria-label="${de?"Wo wir glauben zu stehen":"Where we think we are"}"><b data-gv="think">${g.think}</b>${d==="have"?`<em class="g-name" data-gn="think"></em>`:""}</label>
+    <label><span><i class="sw sw-a"></i>${bi(L("Where we actually are","Wo wir tatsächlich stehen"))}</span><input type="range" min="1" max="7" step="1" data-g="act" value="${g.act}" aria-label="${de?"Wo wir tatsächlich stehen":"Where we actually are"}"><b data-gv="act">${g.act}</b>${d==="have"?`<em class="g-name" data-gn="act"></em>`:""}</label>
+  </div>
+  <p class="gap-note" id="gapNote"></p>
+  <button class="btn small" type="button" id="gapTask">${bi(L("Turn the gap into a task →","Lücke als Aufgabe übernehmen →"))}</button>`;
+}
+function updGauge(){
+  const W=$("#dimWork"); if(!W||!selDim) return; const g=S.gauge[selDim], de=lang()==="de";
+  const pos=v=>(v-1)/6*100, lo=Math.min(g.think,g.act), hi=Math.max(g.think,g.act);
+  const G=$("#gauge",W); if(!G) return;
+  $(".g-t",G).style.left=pos(g.think)+"%"; $(".g-a",G).style.left=pos(g.act)+"%";
+  const band=$(".g-band",G); band.style.left=pos(lo)+"%"; band.style.width=(pos(hi)-pos(lo))+"%"; band.classList.toggle("neg",g.act>g.think);
+  $$("[data-gv]",W).forEach(b=>b.textContent=g[b.dataset.gv]);
+  $$("[data-gn]",W).forEach(b=>b.textContent=t(MAT_LEVELS[g[b.dataset.gn]-1]));
+  $("#gapNote",W).textContent=gapText(g.think-g.act,de);
+  $("#gapTask",W).hidden = g.think-g.act<=0;
+  $$(".g-tick",G).forEach((x,i)=>{ x.classList.toggle("on-t",i+1===g.think); x.classList.toggle("on-a",i+1===g.act); });
+  if(selDim==="have") $$("#mat div").forEach(x=>{ const l=+x.dataset.l; x.classList.toggle("think",l===g.think); x.classList.toggle("act",l===g.act); });
+}
+function renderWork(){
+  const W=$("#dimWork"); if(!W||!selDim) return;
+  const d=selDim, D=DIMS[d], de=lang()==="de";
+  const cs=S.comments.filter(c=>c.dim===d), dec=S.decisions[d]||{state:"open",text:""}, tks=S.tasks.filter(x=>x.dim===d);
+  let last=""; try{last=localStorage.getItem("krehan-ia-name")||"";}catch(e){}
+  W.innerHTML=`
+  <div class="wk-head"><div><p class="sect-t" style="margin:0">${bi(L("Team workspace for this card","Team-Arbeitsbereich zu diesem Kärtchen"))}</p>
+    <p class="small" style="margin:4px 0 0">${bi(L("Position, annotations, decision and tasks — saved automatically in this browser.","Standort, Annotationen, Entscheidung und Aufgaben – wird automatisch in diesem Browser gespeichert."))}</p></div></div>
+  <div class="wk-grid">
+   <section class="wk">
+     <h4><span class="wk-n">1</span>${bi(L("Where do we stand?","Standortbestimmung"))}</h4>
+     <p class="small wk-q">${esc(t(D.gauge.q))}</p>
+     ${gaugeHTML(d)}
+   </section>
+   <section class="wk">
+     <h4><span class="wk-n">2</span>${bi(L("Annotations","Annotationen"))} <span class="wk-c">${cs.length}</span></h4>
+     <div class="wk-list">${cs.length?cs.map(c=>EDIT.work===c.id?annoForm(d,c,"work"):anno(c)).join(""):`<p class="empty">${bi(L("No annotations yet — add the first one.","Noch keine Annotationen – fügen Sie die erste hinzu."))}</p>`}</div>
+     ${EDIT.work==="new-"+d?annoForm(d,null,"work"):`<button class="btn small solid" type="button" data-addc="${d}">+ ${bi(L("Add annotation","Annotation hinzufügen"))}</button>`}
+     <div class="decision">
+       <b class="small">${bi(L("Team decision","Entscheidung des Teams"))}</b>
+       <div class="st">${[["open",L("Open","Offen")],["decided",L("Decided","Entschieden")],["notyet",L("Not yet possible","Noch nicht möglich")]].map(([k,l])=>`<button type="button" class="s-${k}" data-dec="${d}" data-state="${k}" aria-pressed="${dec.state===k}">${bi(l)}</button>`).join("")}</div>
+       <textarea data-dectext="${d}" placeholder="${esc(de?"Entscheidung oder Begründung festhalten …":"Record the decision or why it is not yet possible …")}">${esc(dec.text)}</textarea>
+     </div>
+   </section>
+   <section class="wk">
+     <h4><span class="wk-n">3</span>${bi(L("Tasks & ownership","Aufgaben & Verantwortung"))} <span class="wk-c">${tks.length}</span></h4>
+     <div class="wk-tasks">${tks.length?tks.map(tk=>`<div class="wk-task" data-id="${tk.id}"><span class="av" aria-hidden="true">${esc(initials(tk.owner))}</span>
+        <div><b>${esc(tk.deliverable||tk.task||"—")}</b><small>${esc(tk.owner||(de?"Owner fehlt":"owner missing"))} · ${esc(fmtDate(tk.deadline))}${isReady(tk)?" · ✓":""}</small></div>
+        <button type="button" class="stp st-${tk.status}" data-tst="${tk.id}" title="${de?"Status ändern":"Change status"}">${esc(t(STATUS[tk.status]))}</button></div>`).join(""):`<p class="empty">${bi(L("No task for this card yet.","Noch keine Aufgabe zu diesem Kärtchen."))}</p>`}</div>
+     <form class="wk-form" id="wkForm">
+       <input name="owner" required placeholder="${de?"Wer?":"Who?"}" value="${esc(last)}" aria-label="${de?"Wer":"Who"}">
+       <input name="deadline" type="date" aria-label="${de?"Bis wann":"By when"}">
+       <input class="full" name="task" required placeholder="${de?"Was ist zu tun?":"What needs to be done?"}" value="${esc(workPrefill)}" aria-label="${de?"Aufgabe":"Task"}">
+       <input class="full" name="deliverable" placeholder="${de?"Welches Ergebnis liegt dann vor?":"Which result will exist?"}" aria-label="${de?"Ergebnis":"Result"}">
+       <div class="row full"><button class="btn small solid" type="submit">${bi(L("Assign task","Aufgabe zuweisen"))}</button><button class="btn small" type="button" id="toMatrix">${bi(L("All work packages →","Alle Arbeitspakete →"))}</button></div>
+     </form>
+   </section>
+  </div>`;
+  workPrefill="";
+  wireWork();
+}
+function wireWork(){
+  const W=$("#dimWork"); if(!W) return; const d=selDim, de=lang()==="de";
+  $$("[data-g]",W).forEach(inp=>inp.addEventListener("input",()=>{ S.gauge[d][inp.dataset.g]=+inp.value; if(d==="have") S.maturity={think:S.gauge.have.think,act:S.gauge.have.act}; save(); updGauge(); renderPipe(); renderReport(); }));
+  updGauge();
+  $("#gapTask",W).addEventListener("click",()=>{ const g=S.gauge[d]; workPrefill=(de?`Lücke schließen: ${DIM_LABEL[d]} von Stufe ${g.act} Richtung ${g.think}`:`Close the gap: ${DIM_LABEL[d]} from level ${g.act} towards ${g.think}`); renderWork(); const f=$("#wkForm [name=owner]"); f&&f.focus(); $("#wkForm").scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"}); });
+  wireAnno(W,"work");
+  $$("[data-tst]",W).forEach(b=>b.addEventListener("click",()=>{ const tk=S.tasks.find(x=>x.id===b.dataset.tst), order=["open","progress","done","blocked"]; tk.status=order[(order.indexOf(tk.status)+1)%4]; tk.demo=false; save(); renderTaskAll(); renderWork(); }));
+  $("#toMatrix",W).addEventListener("click",()=>$("#c05").scrollIntoView({behavior:reduced()?"auto":"smooth"}));
+  $("#wkForm",W).addEventListener("submit",e=>{ e.preventDefault(); const f=e.target;
+    const owner=f.owner.value.trim(), task=f.task.value.trim(); if(!owner||!task) return;
+    try{localStorage.setItem("krehan-ia-name",owner);}catch(err){}
+    const id=uid(); S.tasks.push({id,dim:d,owner,task,deliverable:f.deliverable.value.trim(),deadline:f.deadline.value,dod:"",deps:"",status:"open",questions:"",decisions:""});
+    save(); renderTaskAll(); renderWork(); renderPipe();
+    const row=$(`.wk-task[data-id="${id}"]`); row&&row.classList.add("new");
+    toast(de?`Aufgabe an ${owner} zugewiesen`:`Task assigned to ${owner}`); });
 }
 /* --- dimension visuals --- */
 function visual(d){
-  if(d==="i") return `<p class="sect-t">${bi(L("From one card to a network","Vom Kärtchen zum Netzwerk"))}</p><div class="net" id="net">
+  if(d==="i"){ const de=lang()==="de"; const NN=[[de?"Mandat":"Mandate",de?"Wer entscheidet?":"Who decides?",210,40],[de?"Betroffen":"Affected",de?"Wen betrifft es?":"Who is impacted?",370,110],[de?"Beteiligt":"Involved",de?"Wer muss mit?":"Who must join?",330,250],[de?"Ergebnis":"Owner",de?"Wem gehört es?":"Who owns it?",90,250],[de?"Verantwortlich":"Accountable",de?"Wer steht dafür ein?":"Who answers?",50,110],[de?"Fehlt?":"Missing?",de?"Wer fehlt?":"Who is absent?",210,262]];
+  return `<p class="sect-t">${bi(L("From one card to a network","Vom Kärtchen zum Netzwerk"))}</p><div class="net" id="net">
    <svg viewBox="0 -10 420 330" role="img" aria-label="Stakeholder network around the I card">
-    ${[["Mandate","Who decides?",210,40],["Affected","Who is impacted?",370,110],["Involved","Who must join?",330,250],["Owner","Who owns it?",90,250],["Accountable","Who answers?",50,110],["Missing?","Who is absent?",210,262]].map((n,i)=>`<line x1="210" y1="150" x2="${n[2]}" y2="${n[3]}" stroke="#141416" stroke-opacity=".25" style="transition-delay:${.2+i*.12}s"/>`).join("")}
-    ${[["Mandate","Who decides?",210,40],["Affected","Who is impacted?",370,110],["Involved","Who must join?",330,250],["Owner","Who owns it?",90,250],["Accountable","Who answers?",50,110],["Missing?","Who is absent?",210,262]].map((n,i)=>`<g class="node${n[0]==="Missing?"?" missing":""}" style="transition-delay:${.3+i*.12}s"><circle cx="${n[2]}" cy="${n[3]}" r="${n[0]==="Missing?"?24:30}"/><text x="${n[2]}" y="${n[3]+4}" font-weight="700" font-size="${n[0].length>8?9.5:11}">${n[0]}</text><text x="${n[2]}" y="${n[3]+(n[0]==="Missing?"?36:42)}" font-size="9.5" opacity=".6">${n[1]}</text></g>`).join("")}
+    ${NN.map((n,i)=>`<line x1="210" y1="150" x2="${n[2]}" y2="${n[3]}" stroke="#141416" stroke-opacity=".25" style="transition-delay:${.2+i*.12}s"/>`).join("")}
+    ${NN.map((n,i)=>{const miss=i===5; return `<g class="node${miss?" missing":""}" style="transition-delay:${.3+i*.12}s"><circle cx="${n[2]}" cy="${n[3]}" r="${miss?26:32}"/><text x="${n[2]}" y="${n[3]+4}" font-weight="700" font-size="${n[0].length>10?8.5:n[0].length>8?9.5:11}">${n[0]}</text><text x="${n[2]}" y="${n[3]+(miss?38:44)}" font-size="9.5" opacity=".6">${n[1]}</text></g>`;}).join("")}
     <g class="center"><rect x="176" y="122" width="68" height="56" rx="3" fill="#e8a0ae"/><text x="210" y="151" id="netC">I</text></g>
    </svg></div>
-   <div class="row"><button class="btn small" type="button" id="netBtn">I → WE</button><span class="tiny muted">${bi(L("RACI and RAPID make roles explicit; they do not decide who should hold them.","RACI und RAPID machen Rollen explizit; sie entscheiden nicht, wer sie innehaben soll."))}</span></div>`;
-  if(d==="think") return `<p class="sect-t">${bi(L("The epistemic ladder","Die epistemische Leiter"))}</p>
-   <div class="ladder" id="ladder">${[["Assumption","Annahme"],["Hypothesis","Hypothese"],["Evidence","Evidenz"],["Validated finding","Validierter Befund"]].map((s,i)=>`<button type="button" data-step="${i}" aria-pressed="${i===0}"><i>${i+1}</i><span>${s[0]} <span class="muted small" style="font-weight:400">· ${s[1]}</span></span></button>`).join("")}</div>
-   <div class="ladder-info" id="ladderInfo"></div>
-   <details class="ws" style="margin-top:14px"><summary class="disc">Pre-mortem (Klein)</summary><p class="small">${bi(L("Imagine it is one year later and the strategy has failed. Each person writes down, independently, why. Collect, cluster, and turn the top reasons into assumptions to test.","Stellen Sie sich vor, es ist ein Jahr später und die Strategie ist gescheitert. Jede Person notiert unabhängig, warum. Sammeln, clustern und die wichtigsten Gründe in zu testende Annahmen übersetzen."))}</p></details>`;
-  if(d==="have"){ const lv=[["Idea","Idee"],["Hypothesis","Hypothese"],["Concept","Konzept"],["Pilot","Pilot"],["Validated approach","Validierter Ansatz"],["Implementation","Umsetzung"],["Measured impact","Gemessene Wirkung"]];
-   return `<p class="sect-t">${bi(L("Maturity scale (illustrative)","Reifegradskala (illustrativ)"))}</p>
-   <div class="mat" id="mat">${lv.map((l,i)=>`<div data-l="${i+1}"><b>${i+1}</b>${esc(lang()==="de"?l[1]:l[0])}</div>`).join("")}</div>
-   <div class="mat-ctl">
-    <label><span>${bi(L("Where we think we are","Wo wir glauben zu stehen"))}</span><input type="range" min="1" max="7" step="1" id="matT" value="${S.maturity.think}" aria-label="Where we think we are"><b id="matTv"></b></label>
-    <label><span>${bi(L("Where we actually are","Wo wir tatsächlich stehen"))}</span><input type="range" min="1" max="7" step="1" id="matA" value="${S.maturity.act}" aria-label="Where we actually are"><b id="matAv"></b></label>
-   </div><p class="gap-note" id="gapNote"></p>
-   <p class="note">${bi(L("An illustrative reflection aid, not a scientifically validated assessment. Values are saved locally.","Illustrative Reflexionshilfe, kein wissenschaftlich validiertes Assessment. Werte werden lokal gespeichert."))}</p>`;}
+   <div class="row"><button class="btn small" type="button" id="netBtn">I → WE</button><span class="tiny muted">${bi(L("RACI makes roles explicit — who decides, who does the work, who must be asked, who is informed.","RACI macht Rollen sichtbar – wer entscheidet, wer arbeitet, wer gefragt und wer informiert wird."))}</span></div>`;}
+  if(d==="think") return `<p class="sect-t">${bi(L("Fact check — what do we know, what do we assume?","Fakten-Check – was wissen wir, was vermuten wir?"))}</p>
+   <div class="facts" id="facts"></div>
+   <p class="tiny muted" style="margin-top:8px">${bi(L("Click the label to change the status. Gemba principle: go and see — on the ward, in the OR, in the ED — instead of guessing in the meeting room.","Auf das Etikett klicken, um den Status zu ändern. Gemba-Prinzip: vor Ort nachsehen – auf Station, im OP, in der Notaufnahme – statt im Besprechungsraum zu vermuten."))}</p>
+   <details style="margin-top:14px"><summary class="disc">${bi(L("Pre-mortem: imagine it has failed","Pre-Mortem: Stellen Sie sich vor, es ist gescheitert"))}</summary><p class="small">${bi(L("Imagine it is one year later and the strategy has failed. Everyone writes down, on their own, why. Collect, cluster, and turn the top reasons into assumptions you check first.","Stellen Sie sich vor, es ist ein Jahr später und die Strategie ist gescheitert. Jede Person notiert für sich, warum. Sammeln, ordnen – und die wichtigsten Gründe als Erstes überprüfen."))}</p></details>`;
+  if(d==="have") return `<p class="sect-t">${bi(L("Maturity scale","Reifegrad-Skala"))}</p>
+   <div class="mat" id="mat">${MAT_LEVELS.map((l,i)=>`<div data-l="${i+1}"><b>${i+1}</b>${esc(t(l))}</div>`).join("")}</div>
+   <p class="small" style="margin-top:10px">${bi(L("Blue line: where we think we are. Yellow: where we actually are. Set both with the sliders in the team workspace below.","Blaue Linie: wo wir glauben zu stehen. Gelb: wo wir tatsächlich stehen. Beides stellen Sie unten im Team-Arbeitsbereich mit den Schiebereglern ein."))}</p>
+   <p class="note">${bi(L("A reflection aid, not a validated assessment.","Eine Reflexionshilfe, kein validiertes Assessment."))}</p>`;
   if(d==="make") return `<div class="mm-wrap"><div class="mm" id="mm"><span class="made">MADE</span><span class="make"><u>MAKE</u></span></div><button class="btn small" type="button" id="mmBtn">↺</button></div>
    <p class="small" style="margin:0 0 6px">${bi(L("Strategy is not something you have made. It is something you keep making.","Strategie ist nichts, das man gemacht hat. Sie ist etwas, das man fortlaufend macht."))}</p>
    <p class="sect-t">${bi(L("Decision layer · Strategy Choice Cascade (Playing to Win)","Entscheidungsebene · Strategy Choice Cascade (Playing to Win)"))}</p>
@@ -1329,10 +1567,10 @@ function visual(d){
     <li><b>Design Thinking</b>${bi(L("Frame the problem with the people affected before choosing solutions (PLAN).","Rahmt das Problem mit den Betroffenen, bevor Lösungen gewählt werden (PLAN)."))}</li>
     <li><b>Continuous improvement</b>${bi(L("Makes CHECK and ACT a routine, not an event.","Macht CHECK und ACT zur Routine statt zum Ereignis."))}</li>
    </ul></details>`;
-  if(d==="a"){ const cc=[["Overarching strategy","One direction",0,"y","8%","6%","-4deg"],["Strategic pillar","Where we focus",1,"b","50%","14%","3deg"],["Strategic objective","What we want to reach",2,"g","6%","40%","2deg"],["Initiative","What we start",3,"p","48%","52%","-3deg"],["Operational measure","What we do",4,"v","12%","72%","4deg"],["Measurable outcome","How we know",5,"o","52%","80%","-2deg"]];
+  if(d==="a"){ const de=lang()==="de"; const cc=[[de?"Übergeordnete Strategie":"Overarching strategy",de?"Eine Richtung":"One direction",0,"y","8%","6%","-4deg"],[de?"Strategische Säule":"Strategic pillar",de?"Worauf wir uns fokussieren":"Where we focus",1,"b","50%","14%","3deg"],[de?"Strategisches Ziel":"Strategic objective",de?"Was wir erreichen wollen":"What we want to reach",2,"g","6%","40%","2deg"],[de?"Projekt / Initiative":"Initiative",de?"Was wir starten":"What we start",3,"p","48%","52%","-3deg"],[de?"Operative Maßnahme":"Operational measure",de?"Was wir im Alltag tun":"What we do",4,"v","12%","72%","4deg"],[de?"Messbares Ergebnis":"Measurable outcome",de?"Woran wir es merken":"How we know",5,"o","52%","80%","-2deg"]];
    return `<p class="sect-t">${bi(L("From scattered cards to an architecture","Von verstreuten Kärtchen zur Architektur"))}</p>
    <div class="coh" id="coh"><div class="lines"></div>${cc.map(c=>`<div class="cc" style="--c:var(--${c[3]==="g"?"gr":c[3]});--lvl:${c[2]};--x:${c[4]};--y:${c[5]};--r:${c[6]}"><b>${c[2]+1}. ${c[0]}</b>${c[1]}</div>`).join("")}</div>
-   <div class="row" style="margin-top:10px"><button class="btn small solid" type="button" id="cohBtn">${bi(L("Build the architecture","Architektur bilden"))}</button><span class="tiny muted">${bi(L("Every initiative needs a parent — or a stop decision.","Jede Initiative braucht einen Bezug – oder eine Stopp-Entscheidung."))}</span></div>`;}
+   <div class="row" style="margin-top:10px"><button class="btn small solid" type="button" id="cohBtn">${bi(L("Build the architecture","Architektur bilden"))}</button><span class="tiny muted">${bi(L("Hoshin Kanri: every project pays into a goal — or gets a stop decision.","Hoshin Kanri: Jedes Projekt zahlt auf ein Ziel ein – oder bekommt eine Stopp-Entscheidung."))}</span></div>`;}
   if(d==="strategy") return strategyVisual();
   return "";
 }
@@ -1350,18 +1588,13 @@ const PDCA={
 };
 const CASC={
  business:{en:["What is our winning aspiration?","Where will we play?","How will we win?","What capabilities must be in place?","What management systems are required?"],
-           de:["Was ist unser Siegesanspruch (Winning Aspiration)?","Wo spielen wir?","Wie gewinnen wir?","Welche Fähigkeiten müssen vorhanden sein?","Welche Managementsysteme sind erforderlich?"]},
+           de:["Was ist unser Anspruch – was wollen wir erreichen?","Wo sind wir aktiv – und wo nicht?","Womit überzeugen wir besser als andere?","Welche Fähigkeiten brauchen wir dafür?","Welche Steuerung und Kennzahlen brauchen wir?"]},
  public:{en:["What public value do we aspire to create — and for whom?","Which mandate, services and populations do we focus on — and which not?","How will we create distinctive value within our mandate and resources?","Which capabilities must be in place?","Which governance, steering and accountability systems are required?"],
          de:["Welchen öffentlichen Mehrwert wollen wir schaffen – und für wen?","Auf welches Mandat, welche Leistungen und Zielgruppen fokussieren wir – und auf welche nicht?","Wie schaffen wir innerhalb von Mandat und Ressourcen besonderen Mehrwert?","Welche Fähigkeiten müssen vorhanden sein?","Welche Governance-, Steuerungs- und Rechenschaftssysteme sind erforderlich?"]},
  hospital:{en:["Which outcomes for patients, staff and the region do we aspire to?","Which care pathways, specialties, regions and partnerships do we focus on?","How will care become better, safer or more accessible than the alternatives — within our care mandate?","Which clinical, digital and organisational capabilities must be in place?","Which quality, steering and reporting systems are required?"],
            de:["Welche Ergebnisse für Patient:innen, Mitarbeitende und die Region streben wir an?","Auf welche Versorgungspfade, Fächer, Regionen und Partnerschaften fokussieren wir?","Wie wird Versorgung besser, sicherer oder zugänglicher als die Alternativen – innerhalb unseres Versorgungsauftrags?","Welche klinischen, digitalen und organisatorischen Fähigkeiten müssen vorhanden sein?","Welche Qualitäts-, Steuerungs- und Berichtssysteme sind erforderlich?"]}
 };
-const LADDER=[
- L("A belief we act on without having tested it. Make it visible: write it down as an assumption.","Eine Überzeugung, nach der wir handeln, ohne sie getestet zu haben. Sichtbar machen: als Annahme notieren."),
- L("An assumption phrased so it can be wrong: “If we do X, then Y will change by Z.”","Eine Annahme, so formuliert, dass sie falsch sein kann: „Wenn wir X tun, verändert sich Y um Z.“"),
- L("Data, observations or research that support or contradict the hypothesis — including what would falsify it.","Daten, Beobachtungen oder Forschung, die die Hypothese stützen oder widerlegen – inklusive dessen, was sie falsifizieren würde."),
- L("A hypothesis that survived a fair test. Still revisable — but now a basis for decisions.","Eine Hypothese, die einen fairen Test überstanden hat. Weiterhin revidierbar – aber nun Entscheidungsgrundlage.")
-];
+const GL_DE={"Strategic objective":"Strategisches Ziel","Strategic choice":"Strategische Entscheidung","Hypothesis":"Hypothese","Concept":"Konzept","Pilot project":"Pilotprojekt","Operational measure":"Operative Maßnahme","Action item":"Einzelaufgabe","Strategy":"Strategie"};
 function strategyVisual(){
   const terms=[["Vision",L("A desired future state. Gives direction, not choices.","Ein angestrebter Zukunftszustand. Gibt Richtung, keine Entscheidungen.")],
    ["Mission",L("Why the organisation exists and whom it serves.","Warum die Organisation existiert und wem sie dient.")],
@@ -1373,19 +1606,19 @@ function strategyVisual(){
    ["Initiative",L("A bundle of activities with a goal, owner and timeframe.","Ein Bündel von Aktivitäten mit Ziel, Verantwortung und Zeitrahmen.")],
    ["Operational measure",L("A concrete, recurring activity in day-to-day operations.","Eine konkrete, wiederkehrende Aktivität im Tagesgeschäft.")],
    ["Action item",L("A single to-do with an owner and a due date.","Eine einzelne Aufgabe mit Verantwortung und Termin.")],
-   ["Strategy",L("A diagnosis of the challenge, a guiding policy and coherent actions — with explicit trade-offs (Rumelt; Porter).","Eine Diagnose der Herausforderung, eine Guiding Policy und kohärente Maßnahmen – mit expliziten Trade-offs (Rumelt; Porter).")]];
+   ["Strategy",L("A diagnosis of the challenge, a guiding policy and coherent actions — with explicit trade-offs (Rumelt; Porter).","Eine Diagnose des Problems, eine Leitlinie und Maßnahmen, die ineinandergreifen – und eine klare Aussage, worauf wir verzichten (Rumelt; Porter).")]];
   visual._terms=terms;
   return `<p class="sect-t">${bi(L("Classification aid — is it really a strategy?","Klassifikationshilfe – ist es wirklich eine Strategie?"))}</p>
   <div class="cls" id="cls"></div>
-  <p class="sect-t" style="margin-top:24px">${bi(L("The strategy kernel (Rumelt)","Der Strategy Kernel (Rumelt)"))}</p>
+  <p class="sect-t" style="margin-top:24px">${bi(L("The strategy kernel (Rumelt)","Der Strategie-Kern (Rumelt)"))}</p>
   <div class="kernel">
-   <label>1 · Diagnosis <span class="muted" style="font-weight:400">${bi(L("What is the actual strategic challenge?","Was ist die eigentliche strategische Herausforderung?"))}</span><textarea data-k="diag">${esc(S.kernel.diag)}</textarea></label>
-   <label>2 · Guiding policy <span class="muted" style="font-weight:400">${bi(L("Which overall approach do we choose?","Welcher übergeordnete Handlungsansatz wird gewählt?"))}</span><textarea data-k="pol">${esc(S.kernel.pol)}</textarea></label>
-   <label>3 · Coherent actions <span class="muted" style="font-weight:400">${bi(L("Which coordinated actions implement it?","Welche aufeinander abgestimmten Maßnahmen setzen ihn um?"))}</span><textarea data-k="act">${esc(S.kernel.act)}</textarea></label>
+   <label>1 · ${lang()==="de"?"Diagnose":"Diagnosis"} <span class="muted" style="font-weight:400">${bi(L("What is the actual strategic challenge?","Was ist die eigentliche strategische Herausforderung?"))}</span><textarea data-k="diag">${esc(S.kernel.diag)}</textarea></label>
+   <label>2 · ${lang()==="de"?"Leitlinie (Guiding Policy)":"Guiding policy"} <span class="muted" style="font-weight:400">${bi(L("Which basic approach do we choose?","Welchen Grundansatz wählen wir?"))}</span><textarea data-k="pol">${esc(S.kernel.pol)}</textarea></label>
+   <label>3 · ${lang()==="de"?"Abgestimmte Maßnahmen":"Coherent actions"} <span class="muted" style="font-weight:400">${bi(L("Which concrete measures implement it?","Welche konkreten Maßnahmen setzen ihn um?"))}</span><textarea data-k="act">${esc(S.kernel.act)}</textarea></label>
    <p class="small" id="kernelState" style="margin:0;font-weight:650"></p>
   </div>
   <p class="sect-t" style="margin-top:24px">${bi(L("Vocabulary check","Begriffsklärung"))}</p>
-  <div class="glossary" id="gloss">${terms.map((x,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===10}">${x[0]}</button>`).join("")}</div>
+  <div class="glossary" id="gloss">${terms.map((x,i)=>`<button type="button" data-gl="${i}" aria-pressed="${i===10}">${esc(lang()==="de"?(GL_DE[x[0]]||x[0]):x[0])}</button>`).join("")}</div>
   <div class="gl-def" id="glDef"></div>
   <details class="ws" style="margin-top:16px" open><summary class="disc">${bi(L("Frameworks and what each one is for","Frameworks und wofür sie dienen"))}</summary>
   <ul class="fw" style="margin-top:10px">
@@ -1394,11 +1627,11 @@ function strategyVisual(){
    <li><b>Benchmarking — EFQM, APQC</b>${bi(L("Find reference points: internal, external, functional, best-practice comparisons and evidence-based reference values — never invented numbers.","Vergleichsmaßstäbe finden: intern, extern, funktional, Best-Practice-Vergleiche und evidenzbasierte Referenzwerte – nie erfundene Zahlen."))}</li>
    <li><b>McKinsey 7-S</b>${bi(L("Check fit between strategy, structure, systems, shared values, style, staff and skills in complex organisations.","Prüft die Passung von Strategie, Struktur, Systemen, Werten, Stil, Personal und Fähigkeiten in komplexen Organisationen."))}</li>
   </ul></details>
-  <p class="claim" style="margin-top:22px;font-size:22px">A strategy is not a collection of things we would like to do.</p>
+  <p class="claim" style="margin-top:22px;font-size:22px">A strategy is not a collection of things we would like to do.<span class="h-de" lang="de">Eine Strategie ist keine Sammlung von Dingen, die wir gern tun würden.</span></p>
   <p class="note">${bi(L("Established references — not equally suitable for every organisation or question.","Etablierte Referenzen – nicht für jede Organisation oder Fragestellung gleichermaßen geeignet."))}</p>`;
 }
 const CLS=[
- [L("Does it contain a diagnosis, a guiding policy and coherent actions?","Enthält es Diagnose, Guiding Policy und kohärente Maßnahmen?"),L("Potentially a strategy. Now test the trade-offs.","Potenziell eine Strategie. Jetzt die Trade-offs prüfen.")],
+ [L("Does it contain a diagnosis, a guiding policy and coherent actions?","Enthält es Diagnose, Leitlinie und abgestimmte Maßnahmen?"),L("Potentially a strategy. Now check what we give up for it.","Potenziell eine Strategie. Jetzt prüfen, worauf wir dafür verzichten.")],
  [L("Is this a desired future state?","Beschreibt es einen angestrebten Zukunftszustand?"),L("Possibly a vision.","Möglicherweise eine Vision.")],
  [L("Does it describe why we exist and whom we serve?","Beschreibt es, warum wir existieren und wem wir dienen?"),L("Possibly a mission.","Möglicherweise eine Mission.")],
  [L("Is it a measurable result we want to reach?","Ist es ein messbares Ergebnis, das wir erreichen wollen?"),L("Possibly a strategic objective.","Möglicherweise ein strategisches Ziel.")],
@@ -1422,20 +1655,26 @@ function renderCls(){
   $("#clsIn").addEventListener("input",e=>clsText=e.target.value);
   $$("[data-cls]",el).forEach(b=>b.addEventListener("click",()=>{ const v=b.dataset.cls; if(v==="r"){clsStep=0;clsTrail=[];} else {clsTrail.push({i:clsStep,yes:v==="1"}); clsStep++;} renderCls(); }));
 }
+function renderFacts(){
+  const el=$("#facts"); if(!el) return; const de=lang()==="de", F=S.facts;
+  const cnt=k=>F.filter(f=>f.st===k).length, n=Math.max(1,F.length);
+  el.innerHTML=`<div class="fbar" aria-hidden="true"><i class="fb-fact" style="width:${cnt("fact")/n*100}%"></i><i class="fb-guess" style="width:${cnt("guess")/n*100}%"></i><i class="fb-open" style="width:${cnt("open")/n*100}%"></i></div>
+   <p class="small" style="margin:6px 0 10px"><b>${cnt("fact")}</b> ${esc(t(FACT_ST.fact))} · <b>${cnt("guess")}</b> ${esc(t(FACT_ST.guess))} · <b>${cnt("open")}</b> ${esc(t(FACT_ST.open))}</p>
+   <ul class="fact-list">${F.map(f=>`<li class="f-${f.st}"><button type="button" class="fst" data-fc="${f.id}">${esc(t(FACT_ST[f.st]))}</button><span>${esc(f.text)}${f.demo?' <span class="tag demo">Demo</span>':""}</span><button type="button" class="fx" data-fx="${f.id}" aria-label="${de?"Entfernen":"Remove"}">×</button></li>`).join("")}</ul>
+   <form class="fact-add" id="factAdd"><input name="t" placeholder="${de?"Aussage aus dem Workshop eintragen …":"Add a statement from the workshop …"}" aria-label="${de?"Aussage":"Statement"}"><button class="btn small solid" type="submit">+</button></form>`;
+  $$("[data-fc]",el).forEach(b=>b.addEventListener("click",()=>{ const f=F.find(x=>x.id===b.dataset.fc), o=["guess","fact","open"]; f.st=o[(o.indexOf(f.st)+1)%3]; f.demo=false; save(); renderFacts(); }));
+  $$("[data-fx]",el).forEach(b=>b.addEventListener("click",()=>{ S.facts=S.facts.filter(x=>x.id!==b.dataset.fx); save(); renderFacts(); }));
+  $("#factAdd").addEventListener("submit",e=>{ e.preventDefault(); const v=e.target.t.value.trim(); if(!v) return; S.facts.push({id:uid(),text:v,st:"guess"}); save(); renderFacts(); $("#factAdd input").focus(); });
+}
 function wireDim(d){
   $$("[data-dim-go]").forEach(b=>b.addEventListener("click",()=>openDim(b.dataset.dimGo,false)));
   if(d==="i"){ const n=$("#net"); setTimeout(()=>n.classList.add("on"),80);
     $("#netBtn").addEventListener("click",()=>{ const c=$("#netC"); const we=c.textContent==="I"; c.textContent=we?"WE":"I"; $(".center rect",n).setAttribute("fill",we?"#ecd678":"#e8a0ae"); }); }
-  if(d==="think"){ const show=i=>{ $$("#ladder button").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i))); $("#ladderInfo").textContent=t(LADDER[i]); };
-    $$("#ladder button").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.step))); show(0); }
-  if(d==="have"){ const upd=()=>{ const tv=+$("#matT").value, av=+$("#matA").value; S.maturity={think:tv,act:av}; save();
-      $("#matTv").textContent=tv; $("#matAv").textContent=av;
-      $$("#mat div").forEach(x=>{ const l=+x.dataset.l; x.classList.toggle("think",l===tv); x.classList.toggle("act",l===av); });
-      const g=tv-av; $("#gapNote").textContent = g>0 ? (lang()==="de"?`Lücke: ${g} Stufe${g>1?"n":""} zwischen Wahrnehmung und Realität.`:`Gap: ${g} level${g>1?"s":""} between perception and reality.`) : g<0 ? (lang()==="de"?"Wir sind weiter, als wir glauben – belegen Sie es.":"We are further than we think — document it.") : (lang()==="de"?"Wahrnehmung und Realität decken sich – womit belegt?":"Perception matches reality — based on what evidence?"); };
-    $("#matT").addEventListener("input",upd); $("#matA").addEventListener("input",upd); upd(); }
+  if(d==="think") renderFacts();
+  if(d==="have") updGauge();
   if(d==="make"){ const mm=$("#mm"); const go=()=>{ mm.classList.remove("go"); void mm.offsetWidth; setTimeout(()=>mm.classList.add("go"),60); }; go(); $("#mmBtn").addEventListener("click",go);
     const casc=ctx=>{ $("#casc").innerHTML=CASC[ctx][lang()].map(x=>`<li>${esc(x)}</li>`).join(""); $$("[data-ctx]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ctx===ctx))); };
-    $$("[data-ctx]").forEach(b=>b.addEventListener("click",()=>casc(b.dataset.ctx))); casc("business");
+    $$("[data-ctx]").forEach(b=>b.addEventListener("click",()=>casc(b.dataset.ctx))); casc("hospital");
     const pd=n=>{ $$(".seg-p").forEach(s=>s.classList.toggle("act",s.dataset.pdca===n)); $("#pdcaInfo").innerHTML=`<h4>${n}</h4><ul>${PDCA[n][lang()].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; };
     $$(".seg-p").forEach(s=>{ s.addEventListener("click",()=>pd(s.dataset.pdca)); s.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();pd(s.dataset.pdca);} }); }); pd("PLAN"); }
   if(d==="a"){ const c=$("#coh"); $("#cohBtn").addEventListener("click",()=>c.classList.toggle("on")); setTimeout(()=>c.classList.add("on"),reduced()?0:900); }
@@ -1443,78 +1682,132 @@ function wireDim(d){
     const ks=()=>{ const n=["diag","pol","act"].filter(k=>S.kernel[k].trim()).length; $("#kernelState").textContent = n===3?(lang()==="de"?"Alle drei Elemente vorhanden – jetzt Kohärenz und Trade-offs prüfen.":"All three elements present — now test coherence and trade-offs."):(lang()==="de"?`${n}/3 Elemente beschrieben.`:`${n}/3 elements described.`); };
     $$("[data-k]").forEach(ta=>ta.addEventListener("input",()=>{ S.kernel[ta.dataset.k]=ta.value; save(); ks(); renderReport(); })); ks();
     const gl=i=>{ $$("#gloss button").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i))); $("#glDef").textContent=t(visual._terms[i][1]); };
-    $$("#gloss button").forEach(b=>b.addEventListener("click",()=>gl(+b.dataset.g))); gl(10); }
+    $$("#gloss button").forEach(b=>b.addEventListener("click",()=>gl(+b.dataset.gl))); gl(10); }
 }
 
 /* ============================================================ 04 reflection */
-let editing=null;
+let pipeSel="anno", pipePrev={}, pipeSeen=false;
+function pipeData(){
+  const n=S.comments.length, revT=["confirm","challenge","revision","dissent"], rev=S.comments.filter(c=>revT.includes(c.type));
+  const dec=DIM_ORDER.filter(d=>(S.decisions[d]||{}).state==="decided").length, ny=DIM_ORDER.filter(d=>(S.decisions[d]||{}).state==="notyet").length;
+  return {n,rev,dec,ny,revT};
+}
 function renderPipe(){
-  const n=S.comments.length, rev=S.comments.filter(c=>["confirm","challenge","revision","dissent"].includes(c.type)).length;
-  const dec=Object.values(S.decisions).filter(d=>d.state==="decided").length, ny=Object.values(S.decisions).filter(d=>d.state==="notyet").length;
-  const it=[[7,L("Original statement · 7 cards","Ursprüngliche Aussage · 7 Kärtchen")],[6,L("AI-generated reflection · 6 dimensions","KI-generierte Reflexion · 6 Dimensionen")],[n,L("Human annotations","Menschliche Annotationen")],[rev,L("Revised understanding (confirm / challenge / revise / dissent)","Überarbeitetes Verständnis (bestätigt / hinterfragt / überarbeitet / abweichend)")],[`${dec}<small style="font-size:15px;opacity:.6"> + ${ny}</small>`,L("Human decisions + documented ‘not yet’","Menschliche Entscheidungen + dokumentiertes ‚noch nicht‘")]];
-  $("#pipe").innerHTML=it.map((x,i)=>`<div class="${i===4?"h":""}"><b>${x[0]}</b><span>${bi(x[1])}</span></div>`).join(`<span aria-hidden="true" style="align-self:center;opacity:.35">→</span>`);
+  const P=$("#pipe"); if(!P) return; const de=lang()==="de", X=pipeData();
+  const per=DIM_ORDER.map(d=>S.comments.filter(c=>c.dim===d).length), mx=Math.max(1,...per);
+  const st=[
+   {k:"cards",v:7,lab:L("Original statement","Ursprüngliche Aussage"),sub:L("7 cards on the board","7 Kärtchen auf der Pinnwand"),
+    viz:`<span class="pv pv-chips">${CARDS.map(c=>`<i style="background:var(--${c.col==="g"?"gr":c.col})"></i>`).join("")}</span>`},
+   {k:"dims",v:6,lab:L("AI reflection","KI-Reflexion"),sub:L("6 dimensions, 47 questions","6 Dimensionen, 47 Fragen"),
+    viz:`<span class="pv pv-dots">${DIM_ORDER.map(d=>`<i style="background:var(--${DIMS[d].col==="g"?"gr":DIMS[d].col})"></i>`).join("")}</span>`},
+   {k:"anno",v:X.n,lab:L("Team annotations","Annotationen des Teams"),sub:L("comments, objections, open questions","Kommentare, Einwände, offene Fragen"),
+    viz:`<span class="pv pv-bars">${per.map((c,i)=>`<i style="height:${8+c/mx*26}px;background:var(--${DIMS[DIM_ORDER[i]].col==="g"?"gr":DIMS[DIM_ORDER[i]].col})"></i>`).join("")}</span>`},
+   {k:"rev",v:X.rev.length,lab:L("Sharpened understanding","Geschärftes Verständnis"),sub:L("confirmed · challenged · revised · dissent","bestätigt · hinterfragt · überarbeitet · abweichend"),
+    viz:`<span class="pv pv-dots">${X.rev.map(c=>`<i class="ty-${c.type}" title="${esc(t(TYPES[c.type]||L(c.type,c.type)))}"></i>`).join("")||"<em>—</em>"}</span>`},
+   {k:"dec",v:X.dec,lab:L("Team decisions","Entscheidungen des Teams"),sub:L(`${X.dec} of 6 decided · ${X.ny} “not yet”`,`${X.dec} von 6 entschieden · ${X.ny} „noch nicht“`),h:1,
+    viz:`<span class="pv pv-sq">${DIM_ORDER.map(d=>`<i class="q-${(S.decisions[d]||{}).state||"open"}"></i>`).join("")}</span>`}
+  ];
+  P.innerHTML=`<div class="pl-line" aria-hidden="true"><i></i></div>`+st.map((x,i)=>{ const bump=pipePrev[x.k]!==undefined&&pipePrev[x.k]!==x.v; pipePrev[x.k]=x.v;
+    return `<button type="button" class="pst${x.h?" h":""}${bump?" bump":""}" data-stage="${x.k}" aria-pressed="${pipeSel===x.k}" style="--d:${i}">
+      <span class="pst-n">${i+1}</span><b class="cnt" data-to="${x.v}">${pipeSeen||reduced()?x.v:0}</b>${viz(x)}<span class="pst-l">${esc(t(x.lab))}</span><span class="pst-s">${esc(t(x.sub))}</span></button>`; }).join("")
+   +`<div class="pipe-detail" id="pipeDetail" aria-live="polite"></div>`;
+  function viz(x){ return x.viz; }
+  $$(".pst",P).forEach(b=>b.addEventListener("click",()=>{ pipeSel=b.dataset.stage; $$(".pst",P).forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderPipeDetail(); }));
+  renderPipeDetail();
+}
+function countUp(){
+  if(pipeSeen) return; pipeSeen=true;
+  $$("#pipe .cnt").forEach((el,i)=>{ const to=+el.dataset.to; if(reduced()||!to){el.textContent=to;return;}
+    const t0=performance.now()+i*140, dur=900;
+    const f=now=>{ const p=Math.min(1,Math.max(0,(now-t0)/dur)); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f); };
+    requestAnimationFrame(f); });
+}
+function jumpDim(d){ if(!detached) detachCards(true); openDim(d,true); }
+function renderPipeDetail(){
+  const el=$("#pipeDetail"); if(!el) return; const de=lang()==="de", X=pipeData();
+  const head=(a,b)=>`<p class="pd-h">${esc(t(L(a,b)))}</p>`;
+  let h="";
+  if(pipeSel==="cards") h=head("The starting point: one very confident sentence on seven cards. Click a card to open its reflection space.","Der Ausgangspunkt: ein sehr selbstbewusster Satz auf sieben Kärtchen. Kärtchen anklicken, um den Reflexionsraum zu öffnen.")
+     +`<div class="pd-cards">${CARDS.map(c=>`<button type="button" class="wcard hand" data-col="${c.col}" data-jump="${c.dim}">${esc(c.w)}</button>`).join("")}</div>`;
+  if(pipeSel==="dims") h=head("Six questions nobody asked. Click one to open it.","Sechs Fragen, die niemand gestellt hat. Eine anklicken, um sie zu öffnen.")
+     +`<div class="pd-rows">${DIM_ORDER.map(d=>`<button type="button" class="pd-row" data-jump="${d}"><span class="wcard" data-col="${DIMS[d].col}">${esc(DIM_LABEL[d])}</span><span><b>${esc(t(DIMS[d].title))}</b><small>${esc(t(DIMS[d].lead))}</small></span><span class="pd-go">→</span></button>`).join("")}</div>`;
+  if(pipeSel==="anno"){ const per=DIM_ORDER.map(d=>S.comments.filter(c=>c.dim===d).length), mx=Math.max(1,...per);
+    h=head("Where the team has commented. Click a row to add or edit annotations directly at the card.","Wo das Team kommentiert hat. Zeile anklicken, um direkt am Kärtchen Annotationen zu ergänzen oder zu bearbeiten.")
+     +`<div class="pd-rows">${DIM_ORDER.map((d,i)=>`<button type="button" class="pd-row" data-jump="${d}"><span class="wcard" data-col="${DIMS[d].col}">${esc(DIM_LABEL[d])}</span><span class="pd-bar"><i style="width:${per[i]/mx*100}%;background:var(--${DIMS[d].col==="g"?"gr":DIMS[d].col})"></i></span><b class="pd-num">${per[i]}</b><span class="pd-go">+</span></button>`).join("")}</div>`; }
+  if(pipeSel==="rev") h=head("Annotations that confirm, challenge, revise or dissent — this is where understanding changes.","Annotationen, die bestätigen, hinterfragen, überarbeiten oder widersprechen – hier verändert sich das Verständnis.")
+     +(X.rev.length?`<div class="pd-rows">${X.rev.map(c=>`<button type="button" class="pd-row" data-jump="${c.dim}"><span class="wcard" data-col="${DIMS[c.dim].col}">${esc(DIM_LABEL[c.dim])}</span><span><span class="ty ty-${c.type}">${esc(t(TYPES[c.type]))}</span> <b>${esc(c.author)}</b><small>${esc(c.text)}</small></span><span class="pd-go">→</span></button>`).join("")}</div>`
+       :`<p class="empty">${esc(t(L("None yet.","Noch keine.")))}</p>`);
+  if(pipeSel==="dec") h=head("Decision and position per card. Click the status to change it; the bar shows the gap between where we think we are and where we actually are.","Entscheidung und Standort je Kärtchen. Status anklicken, um ihn zu ändern; der Balken zeigt die Lücke zwischen „glauben“ und „tatsächlich“.")
+     +`<div class="pd-rows">${DIM_ORDER.map(d=>{ const s=(S.decisions[d]||{}).state||"open", g=S.gauge[d];
+        return `<div class="pd-row pd-dec"><span class="wcard" data-col="${DIMS[d].col}">${esc(DIM_LABEL[d])}</span>
+          <button type="button" class="stp q-${s}" data-cyc="${d}">${esc(t({open:L("Open","Offen"),decided:L("Decided","Entschieden"),notyet:L("Not yet possible","Noch nicht möglich")}[s]))}</button>
+          <span class="pd-gauge" title="${de?"glauben":"think"} ${g.think} · ${de?"tatsächlich":"actual"} ${g.act}"><i class="pg-band" style="left:${(Math.min(g.think,g.act)-1)/6*100}%;width:${Math.abs(g.think-g.act)/6*100}%"></i><i class="pg-t" style="left:${(g.think-1)/6*100}%"></i><i class="pg-a" style="left:${(g.act-1)/6*100}%"></i></span>
+          <button type="button" class="pd-go" data-jump="${d}" aria-label="${de?"Öffnen":"Open"}">→</button></div>`; }).join("")}</div>
+     <p class="tiny muted"><i class="lg lg-t"></i>${esc(t(L("where we think we are","wo wir glauben zu stehen")))} &nbsp; <i class="lg lg-a"></i>${esc(t(L("where we actually are","wo wir tatsächlich stehen")))}</p>`;
+  el.innerHTML=h;
+  $$("[data-jump]",el).forEach(b=>b.addEventListener("click",()=>{ const d=b.dataset.jump; jumpDim(d); if(pipeSel==="anno") setTimeout(()=>{ EDIT.work="new-"+d; renderWork(); const f=$("#dimWork textarea[name=text]"); if(f){ f.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"}); setTimeout(()=>f.focus({preventScroll:true}),400);} },700); }));
+  $$("[data-cyc]",el).forEach(b=>b.addEventListener("click",()=>{ const d=b.dataset.cyc, o=["open","decided","notyet"], x=S.decisions[d]||(S.decisions[d]={state:"open",text:"",by:""}); x.state=o[(o.indexOf(x.state)+1)%3]; save(); renderReflAll(); }));
 }
 function renderRefl(){
-  const ws=document.body.dataset.mode==="workshop";
   $("#refl").innerHTML=DIM_ORDER.map(d=>{
     const D=DIMS[d], cs=S.comments.filter(c=>c.dim===d), dec=S.decisions[d]||{state:"open",text:""};
     return `<article class="refl-item" data-dim="${d}">
       <div class="left">
-        <span class="wcard" data-col="${D.col}">${d==="make"?"make":esc(D.word)}</span>
-        <div class="ai"><small>AI reflection</small>${esc(t(D.lead))}<br><span class="muted small">${esc(t(D.ai))}</span></div>
+        <button type="button" class="wcard" data-col="${D.col}" data-jump="${d}" title="${lang()==="de"?"Kärtchen öffnen":"Open card"}">${d==="make"?"make":esc(D.word)}</button>
+        <div class="ai"><small>${bi(L("AI reflection","KI-Reflexion"))}</small>${esc(t(D.lead))}<br><span class="muted small">${esc(t(D.ai))}</span></div>
       </div>
       <div class="right">
-        ${cs.length?cs.map(c=>editing===c.id?annoForm(d,c):anno(c)).join(""):`<p class="empty">${bi(L("No annotations yet.","Noch keine Annotationen."))}</p>`}
+        ${cs.length?cs.map(c=>EDIT.refl===c.id?annoForm(d,c,"refl"):anno(c)).join(""):`<p class="empty">${bi(L("No annotations yet.","Noch keine Annotationen."))}</p>`}
         <div class="decision">
-          <div class="row" style="justify-content:space-between"><b class="small">${bi(L("Human decision","Menschliche Entscheidung"))}</b>
-          <div class="st ws">${[["open",L("Open","Offen")],["decided",L("Decided","Entschieden")],["notyet",L("Not yet possible","Noch nicht möglich")]].map(([k,l])=>`<button type="button" class="s-${k}" data-dec="${d}" data-state="${k}" aria-pressed="${dec.state===k}">${bi(l)}</button>`).join("")}</div>
-          <span class="tag pres" style="${dec.state==="decided"?"color:var(--ok)":dec.state==="notyet"?"color:var(--warn)":""}">${esc(t({open:L("open","offen"),decided:L("decided","entschieden"),notyet:L("not yet possible","noch nicht möglich")}[dec.state]))}</span></div>
-          ${ws?`<textarea data-dectext="${d}" placeholder="${esc(lang()==="de"?"Entscheidung oder Begründung dokumentieren …":"Document the decision or why it is not yet possible …")}">${esc(dec.text)}</textarea>`:(dec.text?`<p class="shown" style="margin:0">${esc(dec.text)}</p>`:"")}
+          <div class="row" style="justify-content:space-between"><b class="small">${bi(L("Team decision","Entscheidung des Teams"))}</b>
+          <div class="st">${[["open",L("Open","Offen")],["decided",L("Decided","Entschieden")],["notyet",L("Not yet possible","Noch nicht möglich")]].map(([k,l])=>`<button type="button" class="s-${k}" data-dec="${d}" data-state="${k}" aria-pressed="${dec.state===k}">${bi(l)}</button>`).join("")}</div></div>
+          <textarea data-dectext="${d}" placeholder="${esc(lang()==="de"?"Entscheidung oder Begründung festhalten …":"Record the decision or why it is not yet possible …")}">${esc(dec.text)}</textarea>
         </div>
-        ${ws&&editing!=="new-"+d?`<div class="row ws"><button class="btn small" type="button" data-addc="${d}">+ ${bi(L("Add annotation","Annotation hinzufügen"))}</button></div>`:""}
-        ${editing==="new-"+d?annoForm(d,null):""}
+        ${EDIT.refl==="new-"+d?annoForm(d,null,"refl"):`<div class="row"><button class="btn small" type="button" data-addc="${d}">+ ${bi(L("Add annotation","Annotation hinzufügen"))}</button></div>`}
       </div></article>`;
   }).join("");
-  wireRefl();
+  const R=$("#refl"); wireAnno(R,"refl");
+  $$("[data-jump]",R).forEach(b=>b.addEventListener("click",()=>jumpDim(b.dataset.jump)));
 }
 function anno(c){
   return `<div class="anno"><span class="av" aria-hidden="true">${esc(initials(c.author))}</span>
     <div><div class="meta"><b>${esc(c.author||"—")}</b><span class="ty ty-${c.type}">${esc(t(TYPES[c.type]||TYPES.comment))}</span>${c.demo?'<span class="tag demo">Demo</span>':""}</div>${esc(c.text)}</div>
-    <div class="acts ws"><button type="button" data-edc="${c.id}">${bi(L("Edit","Bearbeiten"))}</button><button type="button" data-delc="${c.id}">${bi(L("Delete","Löschen"))}</button></div></div>`;
+    <div class="acts"><button type="button" data-edc="${c.id}">${bi(L("Edit","Bearbeiten"))}</button><button type="button" data-delc="${c.id}">${bi(L("Delete","Löschen"))}</button></div></div>`;
 }
-function annoForm(d,c){
+function annoForm(d,c,scope){
   const ty=c?c.type:"comment";
   let last=""; try{last=localStorage.getItem("krehan-ia-name")||"";}catch(e){}
-  return `<form class="anno-form" data-form="${d}" data-id="${c?c.id:""}">
-    <input name="author" required placeholder="${esc(lang()==="de"?"Name":"Name")}" value="${esc(c?c.author:last)}" aria-label="Name">
-    <select name="type" aria-label="Type">${Object.keys(TYPES).map(k=>`<option value="${k}" ${k===ty?"selected":""}>${esc(t(TYPES[k]))}</option>`).join("")}</select>
-    <div class="quick full" role="group" aria-label="Quick type">${["confirm","challenge","open","evidence","revision","dissent"].map(k=>`<button type="button" data-qt="${k}" aria-pressed="${k===ty}">${esc(t(TYPES[k]))}</button>`).join("")}</div>
-    <textarea class="full" name="text" required placeholder="${esc(lang()==="de"?"Kommentar …":"Comment …")}" aria-label="Comment">${esc(c?c.text:"")}</textarea>
+  return `<form class="anno-form" data-form="${d}" data-id="${c?c.id:""}" data-scope="${scope}">
+    <input name="author" required placeholder="Name" value="${esc(c?c.author:last)}" aria-label="Name">
+    <select name="type" aria-label="${lang()==="de"?"Art":"Type"}">${Object.keys(TYPES).map(k=>`<option value="${k}" ${k===ty?"selected":""}>${esc(t(TYPES[k]))}</option>`).join("")}</select>
+    <div class="quick full" role="group" aria-label="${lang()==="de"?"Schnellauswahl":"Quick type"}">${["confirm","challenge","open","evidence","revision","dissent"].map(k=>`<button type="button" data-qt="${k}" aria-pressed="${k===ty}">${esc(t(TYPES[k]))}</button>`).join("")}</div>
+    <textarea class="full" name="text" required placeholder="${esc(lang()==="de"?"Ihre Anmerkung – ausführlich ist erwünscht …":"Your annotation — detail is welcome …")}" aria-label="${lang()==="de"?"Anmerkung":"Annotation"}">${esc(c?c.text:"")}</textarea>
     <div class="row full"><button class="btn small solid" type="submit">${bi(L("Save","Speichern"))}</button><button class="btn small" type="button" data-cancel>${bi(L("Cancel","Abbrechen"))}</button></div>
   </form>`;
 }
-function wireRefl(){
-  const R=$("#refl");
-  $$("[data-addc]",R).forEach(b=>b.addEventListener("click",()=>{editing="new-"+b.dataset.addc;renderRefl();const f=$(`[data-form="${b.dataset.addc}"] textarea`);f&&f.focus();}));
-  $$("[data-edc]",R).forEach(b=>b.addEventListener("click",()=>{editing=b.dataset.edc;renderRefl();}));
+function rerenderScope(scope){ if(scope==="work") renderWork(); else renderRefl(); }
+function wireAnno(R,scope){
+  $$("[data-addc]",R).forEach(b=>b.addEventListener("click",()=>{ EDIT[scope]="new-"+b.dataset.addc; rerenderScope(scope); const f=$(`form[data-scope="${scope}"] textarea`,scope==="work"?$("#dimWork"):$("#refl")); f&&f.focus(); }));
+  $$("[data-edc]",R).forEach(b=>b.addEventListener("click",()=>{ EDIT[scope]=b.dataset.edc; rerenderScope(scope); }));
   $$("[data-delc]",R).forEach(b=>b.addEventListener("click",()=>{ if(!confirm(lang()==="de"?"Annotation löschen?":"Delete this annotation?")) return; S.comments=S.comments.filter(c=>c.id!==b.dataset.delc); save(); renderReflAll(); toast(lang()==="de"?"Gelöscht":"Deleted"); }));
-  $$("[data-cancel]",R).forEach(b=>b.addEventListener("click",()=>{editing=null;renderRefl();}));
+  $$("[data-cancel]",R).forEach(b=>b.addEventListener("click",()=>{ EDIT[scope]=null; rerenderScope(scope); }));
   $$("[data-qt]",R).forEach(b=>b.addEventListener("click",()=>{ const f=b.closest("form"); f.type.value=b.dataset.qt; $$("[data-qt]",f).forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }));
   $$("form[data-form]",R).forEach(f=>{
     f.type.addEventListener("change",()=>$$("[data-qt]",f).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.qt===f.type.value))));
     f.addEventListener("submit",e=>{ e.preventDefault();
       const author=f.author.value.trim(), text=f.text.value.trim(); if(!author||!text) return;
-      try{localStorage.setItem("krehan-ia-name",author);}catch(e){}
+      try{localStorage.setItem("krehan-ia-name",author);}catch(err){}
       const id=f.dataset.id;
       if(id){ const c=S.comments.find(x=>x.id===id); Object.assign(c,{author,text,type:f.type.value,demo:false,ts:Date.now()}); }
       else S.comments.push({id:uid(),dim:f.dataset.form,author,type:f.type.value,text,ts:Date.now()});
-      editing=null; save(); renderReflAll(); toast(lang()==="de"?"Gespeichert":"Saved");
+      EDIT[scope]=null; save(); renderReflAll(); toast(lang()==="de"?"Gespeichert":"Saved");
     });
   });
-  $$("[data-dec]",R).forEach(b=>b.addEventListener("click",()=>{ S.decisions[b.dataset.dec].state=b.dataset.state; save(); renderReflAll(); }));
-  $$("[data-dectext]",R).forEach(ta=>ta.addEventListener("input",()=>{ S.decisions[ta.dataset.dectext].text=ta.value; save(); renderReport(); renderAgenda(); }));
+  $$("[data-dec]",R).forEach(b=>b.addEventListener("click",()=>{ const x=S.decisions[b.dataset.dec]||(S.decisions[b.dataset.dec]={state:"open",text:"",by:""}); x.state=b.dataset.state; save(); renderReflAll(); }));
+  $$("[data-dectext]",R).forEach(ta=>ta.addEventListener("input",()=>{ const x=S.decisions[ta.dataset.dectext]; x.text=ta.value; save(); renderReport(); renderAgenda();
+    const other=$$(`[data-dectext="${ta.dataset.dectext}"]`).filter(o=>o!==ta); other.forEach(o=>o.value=ta.value); }));
 }
-function renderReflAll(){ renderPipe(); renderRefl(); renderAgenda(); renderReport(); }
+function renderReflAll(){ renderPipe(); renderRefl(); renderWork(); renderAgenda(); renderReport(); }
 
 /* ============================================================ 05 tasks */
 const isReady=tk=>!!(tk.owner.trim()&&tk.deliverable.trim()&&tk.deadline&&tk.dod.trim());
@@ -1560,7 +1853,7 @@ function renderTasks(){
   });
   $$("[data-deltask]",el).forEach(b=>b.addEventListener("click",()=>{ if(!confirm(lang()==="de"?"Arbeitspaket löschen?":"Delete this work package?")) return; S.tasks=S.tasks.filter(x=>x.id!==b.dataset.deltask); save(); renderTaskAll(); }));
 }
-function renderTaskAll(){ renderReady(); renderHand(); renderTasks(); renderAgenda(); renderReport(); }
+function renderTaskAll(){ renderReady(); renderHand(); renderTasks(); renderAgenda(); renderReport(); if(typeof renderWork==="function") renderWork(); }
 
 /* ============================================================ 06 meeting */
 function agendaModel(){
@@ -1680,24 +1973,37 @@ function renderSources(){
 }
 
 /* ============================================================ report (print) */
+function renderP03(){
+  const el=$("#p03"); if(!el) return; const de=lang()==="de", cv=c=>`var(--${c==="g"?"gr":c})`;
+  const DST={open:L("open","offen"),decided:L("decided","entschieden"),notyet:L("not yet possible","noch nicht möglich")};
+  el.innerHTML=`<div class="p3-cards">${CARDS.map(c=>`<span style="--c:${cv(c.col)}">${esc(c.w)}</span>`).join("")}</div>`+
+   DIM_ORDER.map(d=>{ const D=DIMS[d], g=S.gauge[d], lo=Math.min(g.think,g.act), hi=Math.max(g.think,g.act), n=S.comments.filter(c=>c.dim===d).length, tk=S.tasks.filter(x=>x.dim===d).length, st=(S.decisions[d]||{}).state||"open";
+    return `<div class="p3-row"><div><b class="w" style="--c:${cv(D.col)}">${esc(DIM_LABEL[d])}</b></div>
+     <div><b>${esc(t(D.title))}</b><br><i>${esc(t(D.lead))}</i><br><span class="p3-meta">${de?"Von":"From"} ${esc(t(D.tf[0]))} → ${de?"zu":"to"} ${esc(t(D.tf[1]))}</span></div>
+     <div><span class="p3-meta">${de?"Glauben":"Think"} ${g.think}/7 · ${de?"Tatsächlich":"Actual"} ${g.act}/7</span><div class="p3-bar"><i style="left:${(lo-1)/6*100}%;width:${Math.max(2,(hi-lo)/6*100)}%"></i></div>
+     <span class="p3-meta">${n} ${de?(n===1?"Annotation":"Annotationen"):(n===1?"annotation":"annotations")} · ${tk} ${de?(tk===1?"Aufgabe":"Aufgaben"):(tk===1?"task":"tasks")} · ${esc(t(DST[st]))}</span></div></div>`; }).join("");
+}
 function renderReport(){
+  renderP03();
   const de=lang()==="de", now=new Date().toLocaleString(de?"de-AT":"en-GB");
   const tr=(a)=>a.map(x=>`<td>${esc(x)}</td>`).join("");
   $("#report").innerHTML=`<h2>${de?"Dokumentation des Bearbeitungsstands":"Documentation of the working state"}</h2>
   <p class="small">${de?"Erstellt":"Generated"}: ${esc(now)} · ${de?"Demo-Inhalte sind gekennzeichnet.":"Demo content is marked."}</p>
   <h3>${de?"Die sechs Reflexionsdimensionen":"The six reflection dimensions"}</h3>
-  ${DIM_ORDER.map(d=>{const D=DIMS[d];return `<p style="margin:3mm 0 1mm"><b>${D.n}. ${esc(DIM_LABEL[d])} – ${esc(D.title)}</b> · <i>${esc(t(D.lead))}</i></p><p class="small" style="margin:0">${D.qs.map(q=>esc(t(q))).join(" · ")}</p><p class="small" style="margin:1mm 0 0;opacity:.7">${esc(D.methods.join(", "))} — From ${esc(D.tf[0])} to ${esc(D.tf[1])}.</p>`;}).join("")}
+  ${DIM_ORDER.map(d=>{const D=DIMS[d];return `<p style="margin:3mm 0 1mm"><b>${D.n}. ${esc(DIM_LABEL[d])} – ${esc(t(D.title))}</b> · <i>${esc(t(D.lead))}</i></p><p class="small" style="margin:0">${D.qs.map(q=>esc(t(q))).join(" · ")}</p><p class="small" style="margin:1mm 0 0;opacity:.7">${esc(D.methods.map(m=>t(m)).join(", "))} — ${de?"Von":"From"} ${esc(t(D.tf[0]))} ${de?"zu":"to"} ${esc(t(D.tf[1]))}.</p>`;}).join("")}
   <h3>${de?"Entscheidungen je Dimension":"Decisions per dimension"}</h3>
   <table><tr><th>${de?"Dimension":"Dimension"}</th><th>Status</th><th>${de?"Entscheidung / Begründung":"Decision / rationale"}</th></tr>
-  ${DIM_ORDER.map(d=>{const x=S.decisions[d]||{};return `<tr>${tr([DIM_LABEL[d]+" – "+DIMS[d].title, {open:de?"offen":"open",decided:de?"entschieden":"decided",notyet:de?"noch nicht möglich":"not yet possible"}[x.state]||"—", x.text||"—"])}</tr>`;}).join("")}</table>
+  ${DIM_ORDER.map(d=>{const x=S.decisions[d]||{};return `<tr>${tr([DIM_LABEL[d]+" – "+t(DIMS[d].title), {open:de?"offen":"open",decided:de?"entschieden":"decided",notyet:de?"noch nicht möglich":"not yet possible"}[x.state]||"—", x.text||"—"])}</tr>`;}).join("")}</table>
   <h3>${de?"Kommentare und Annotationen":"Comments and annotations"}</h3>
   <table><tr><th>Dim.</th><th>${de?"Person":"Person"}</th><th>${de?"Typ":"Type"}</th><th>${de?"Inhalt":"Content"}</th></tr>
   ${S.comments.length?S.comments.map(c=>`<tr>${tr([DIM_LABEL[c.dim],c.author+(c.demo?" (Demo)":""),t(TYPES[c.type]||TYPES.comment),c.text])}</tr>`).join(""):`<tr><td colspan="4">—</td></tr>`}</table>
   <h3>${de?"Arbeitspakete und Verantwortlichkeiten":"Work packages and ownership"}</h3>
   <table><tr><th>Dim.</th><th>Owner</th><th>${de?"Aufgabe / Deliverable":"Task / deliverable"}</th><th>Deadline</th><th>DoD</th><th>Status</th><th>${de?"Abh. / Fragen / Entscheidungen":"Deps / questions / decisions"}</th><th>Ready</th></tr>
   ${S.tasks.map(tk=>`<tr>${tr([DIM_LABEL[tk.dim],(tk.owner||"—")+(tk.demo?" (Demo)":""),(tk.task||"")+" → "+(tk.deliverable||"—"),tk.deadline||"—",tk.dod||"—",t(STATUS[tk.status]),[tk.deps,tk.questions,tk.decisions].filter(Boolean).join(" · ")||"—",isReady(tk)?"✓":"✗"])}</tr>`).join("")}</table>
-  <h3>${de?"Reifegrad & Strategy Kernel":"Maturity & strategy kernel"}</h3>
-  <p class="small">${de?"Wahrgenommen":"Perceived"}: ${S.maturity.think}/7 · ${de?"Tatsächlich":"Actual"}: ${S.maturity.act}/7</p>
+  <h3>${de?"Standortbestimmung & Strategie-Kern":"Position check & strategy kernel"}</h3>
+  <table><tr><th>Dimension</th><th>${de?"Wo wir glauben zu stehen":"Where we think we are"}</th><th>${de?"Wo wir tatsächlich stehen":"Where we actually are"}</th><th>${de?"Lücke":"Gap"}</th></tr>
+  ${DIM_ORDER.map(d=>{const g=S.gauge[d];return `<tr>${tr([DIM_LABEL[d]+" – "+t(DIMS[d].title),g.think+"/7",g.act+"/7",String(g.think-g.act)])}</tr>`;}).join("")}</table>
+  <p class="small">${de?"Fakten-Check":"Fact check"}: ${S.facts.map(f=>`${esc(f.text)} (${esc(t(FACT_ST[f.st]))})`).join(" · ")||"—"}</p>
   <table><tr><th>Diagnosis</th><th>Guiding policy</th><th>Coherent actions</th></tr><tr>${tr([S.kernel.diag||"—",S.kernel.pol||"—",S.kernel.act||"—"])}</tr></table>
   <h3>${de?"Agenda des nächsten Meetings":"Next meeting agenda"}</h3>
   <pre style="white-space:pre-wrap;font-family:inherit;font-size:9pt">${esc(agendaText(false))}</pre>
@@ -1710,7 +2016,7 @@ function doImport(file){
   const r=new FileReader();
   r.onload=()=>{ try{ const j=JSON.parse(r.result); const st=j.state||j;
       if(!st||!Array.isArray(st.comments)||!Array.isArray(st.tasks)) throw new Error("format");
-      S=Object.assign(demoState(),st); save(); renderAll(); initPrompt.sync(); fillMeeting(); toast(lang()==="de"?"Bearbeitungsstand importiert":"Working state imported");
+      S=migrate(Object.assign(demoState(),st)); save(); renderAll(); initPrompt.sync(); fillMeeting(); toast(lang()==="de"?"Bearbeitungsstand importiert":"Working state imported");
     }catch(e){ alert(lang()==="de"?"Die Datei konnte nicht gelesen werden (kein gültiger Export).":"Could not read the file (not a valid export)."); } };
   r.readAsText(file);
 }
@@ -1725,7 +2031,7 @@ function renderAll(){ buildNav(); renderPipe(); renderRefl(); renderReady(); ren
 function init(){
   load();
   const p=prefs(); const qs=new URLSearchParams(location.search);
-  document.body.dataset.mode = qs.get("mode")==="workshop"||p.mode==="workshop"?"workshop":"presentation";
+  const qm=qs.get("mode"); document.body.dataset.mode = qm ? (qm==="workshop"?"workshop":"presentation") : (p.mode==="workshop"?"workshop":"presentation");
   const l = qs.get("lang")||p.lang||((navigator.language||"").startsWith("de")?"de":"en");
   document.documentElement.dataset.lang = l==="de"?"de":"en"; document.documentElement.lang=document.documentElement.dataset.lang;
   $$("[data-mode-btn]").forEach(b=>{ b.setAttribute("aria-pressed",String(b.dataset.modeBtn===document.body.dataset.mode)); b.addEventListener("click",()=>{ setMode(b.dataset.modeBtn); renderRefl(); renderDim(); }); });

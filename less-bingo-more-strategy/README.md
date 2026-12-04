@@ -51,8 +51,8 @@ URL parameters: `?mode=workshop` and `?lang=de` open the page directly in that s
 | 00 | The illusion of strategy | Synthetic pinboard with `?`, `!`, `??`, `!?`, `???`, `…` and seven separate cards: **I think / I have made a strategy.** |
 | 01 | Capture reality | Animated smartphone capture; the photo becomes the input. Gallery of seven synthetic example workshop boards (shared lightbox with ‹ › navigation, `n / 9` counter, arrow keys, Esc). |
 | 02 | Create the master prompt | Photo + prompt → any frontier model (model-agnostic mockup) → reflection document. Prompt: copy, edit, reset, expand. |
-| 03 | Deconstruct the obvious | The seven cards lift off the photograph and become six clickable reflection dimensions (both “I” cards → one dimension): I · THINK · HAVE · MADE→MAKE · A · STRATEGY — with stakeholder network, epistemic ladder, maturity scale, Choice Cascade (company / public institution / hospital), clickable PDCA, coherence architecture, classification aid, strategy kernel and vocabulary check. |
-| 04 | The human reflection loop | Annotations per card (add / edit / delete, name, type: confirm, challenge, open question, evidence needed, revision, dissent) and an explicit human decision per dimension (decided / not yet possible). |
+| 03 | Deconstruct the obvious | The seven cards lift off the photograph and become six clickable reflection dimensions (both “I” cards → one dimension): I · THINK · HAVE · MADE→MAKE · A · STRATEGY — with stakeholder network, fact check (assumption / backed by data / unclear, Gemba hint, pre-mortem), maturity scale, Choice Cascade (company / public institution / hospital; opens on hospital), clickable PDCA, coherence architecture (Hoshin Kanri), classification aid, strategy kernel and vocabulary check. **Every card panel contains the team workspace:** ① position check with two sliders “where we think we are / where we actually are” and the gap (gap → task), ② annotations (add / edit / delete, type, name; decision state + rationale), ③ tasks & ownership (who, by when, what, result; status pill). Plain German wording for hospital managers, Lean terms kept (Gemba, PDCA, KVP, A3, Hoshin Kanri, Catchball, Soll-Ist). |
+| 04 | The human reflection loop | Interactive pipeline *7 cards → 6 dimensions → annotations → sharpened understanding → decisions*: animated count-up, flowing marker, live mini visualisations; each stage is clickable and opens a detail view (annotations per card, revision types, decision status cycling with think/actual bar per card); rows jump into the card's workspace. Below: annotations and decisions per card (both modes). |
 | 05 | Assign ownership | Editable assignment matrix with owner, task, deliverable, deadline, Definition of Done, dependencies, status, open questions, decisions required. Readiness = Owner + Deliverable + Deadline + DoD. |
 | 06 | The next meeting | Date/time/location, auto-generated agenda from the work packages, download as `.md` / `.txt`, calendar file `.ics`; learning cycle Capture → Deconstruct → Reflect → Decide → Assign → Review → Adapt. |
 | 07 | The change of pace | Traditional vs. intelligence-augmented meeting; proposed evaluation dimensions (explicitly *not* demonstrated effects). |
@@ -61,10 +61,10 @@ URL parameters: `?mode=workshop` and `?lang=de` open the page directly in that s
 
 ## Data, storage, collaboration
 
-- Annotations, decisions, tasks, meeting data, maturity values, the strategy kernel and an edited prompt are saved in **localStorage** of the current browser and survive a reload.
+- Annotations, decisions, tasks, meeting data, position values (think / actual per card), fact-check statements, the strategy kernel and an edited prompt are saved in **localStorage** of the current browser and survive a reload.
 - **Export JSON / Import JSON** (menu, chapter 04, appendix) moves the working state between devices or people.
 - **Reset demo data** restores the illustrative demo content.
-- **Print / PDF** opens the print view: chapters + a complete documentation section with all decisions, annotations, work packages, owners, kernel, maturity and the agenda.
+- **Print / PDF** opens the print view: chapters + a complete documentation section with all decisions, annotations, work packages, owners, position check per card, fact check, kernel and the agenda; chapter 03 prints a one-page overview of the six dimensions (position bar, annotations, tasks, decision).
 
 ## Technical limitations (honest list)
 
@@ -87,7 +87,7 @@ No analytics, no external requests, no fonts or scripts from CDNs. Nothing typed
 - [x] Nine photographs (opening + final montage, 7 synthetic boards) in one shared gallery/lightbox with prev/next, counter, keyboard, close; all clearly labelled as simulated
 - [x] Seven separate cards; six clickable dimensions; cards animate from the photo into digital objects
 - [x] MADE → MAKE transformation; I → WE transformation; I → WE in the stakeholder network
-- [x] Interactive PDCA cycle; Strategy Choice Cascade with three contexts; coherence architecture; maturity scale with perceived/actual gap; epistemic ladder; classification aid; strategy kernel editor; vocabulary check
+- [x] Interactive PDCA cycle; Strategy Choice Cascade with three contexts; coherence architecture; position check (think / actual) in every card panel; fact check; classification aid; strategy kernel editor; vocabulary check
 - [x] Master prompt: expandable, editable, copy (Clipboard API + fallback), reset, saved locally
 - [x] Annotations: add, edit, delete, author name, seven annotation types, demo data marked
 - [x] Human decision per dimension incl. “not yet possible”
@@ -104,7 +104,7 @@ Run in a Chromium-based browser pane (desktop 1400×880 and mobile 375×812):
 
 - All chapters render, no console errors; next arrows and keyboard navigation move between chapters.
 - Capture animation runs and replays; gallery opens all 9 synthetic images; prev/next/arrow keys/Esc verified; every `<img>` has `naturalWidth > 0` (server version and standalone).
-- Card detachment animation; each of the six dimensions opens; PDCA segments, cascade tabs, ladder, maturity sliders, coherence toggle, classifier, glossary respond.
+- Card detachment animation; each of the six dimensions opens; PDCA segments, cascade tabs, fact check (add / cycle status / delete), position sliders with gap text and gap → task, coherence toggle, classifier, glossary respond; annotation and task added inside a card panel appear in chapter 04 and in the matrix; chapter 04 stages count up, open their detail view and cycle decisions (Pitch and Workshop mode, DE and EN).
 - Annotation added → edited → persisted across reload → deleted; decision state changed.
 - Work package edited (deadline) → readiness switches to “Next phase prepared”; work package added; reset restores demo data.
 - JSON export produced valid JSON; modified JSON imported and reflected in matrix and handover.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-04 · Card workspace restored, chapter 04 made interactive, plainer German
+
+**Why:** annotations and the “where we think we are / where we actually are” sliders were still in the code but hidden (sliders only in card 3, annotation editing only in Workshop mode) — in Pitch mode they looked lost.
+
+- **Team workspace in every card panel (I · think · I · have · made · a · strategy.), in both modes:** ① *Standortbestimmung* — two sliders per card with gap band and plain-language gap note, button “Lücke als Aufgabe übernehmen →”; ② *Annotationen* — add / edit / delete with name and type, decision state (offen / entschieden / noch nicht möglich) + rationale; ③ *Aufgaben & Verantwortung* — Wer? / Bis wann / Was ist zu tun? / Ergebnis, status pill, link to all work packages. Everything is saved in localStorage and appears in chapter 04, the matrix, the agenda and the report.
+- **Epistemic ladder removed** (too academic). THINK now has a simple **Fakten-Check**: statements from the workshop marked Vermutung / Belegt / Unklar, with Gemba hint and pre-mortem.
+- **Plainer German** for hospital managers: questions, titles and “Von … zu …” lines rewritten; Lean terms kept (Gemba, PDCA, KVP, A3, Hoshin Kanri, Catchball, Soll-Ist, Shopfloor-Board). German sub-lines under the chapter headlines.
+- **Chapter 04 pipeline (7 / 6 / n / n / n):** clickable stages with count-up, flowing turquoise marker, staggered entrance, live mini charts (card chips, dimension dots, annotation bars per card, revision-type dots, decision squares), bump animation when a value changes, detail view per stage with jumps into the card workspace and decision cycling.
+- Mobile: maturity level names move below the sliders on narrow panels (no overlapping labels).
+- Print/PDF: chapter 03 now prints a one-page overview of the six dimensions; pipeline prints with real values (no grey shadow boxes); report includes position check per card and fact check.
+- Fixed: the report printed “[object Object]” for methods and “From … to …” lines; URL parameter `?mode=` now overrides a saved mode.
+- Old saved states are migrated automatically (old maturity values → HAVE position).
+
 ## 2026-12-04 · Opening montage restored, history cleaned, copyright
 
 **Decision:** the first photograph of the homepage (flipchart “AI landscape – eine gemeinsame Sprache und Vorgehensweise finden”, agenda incl. “Input Ingomar”, original handwriting) stays — as the opening and final photo montage, in the app and in the repository. All other real workshop photographs are removed from the repository **including its Git history**.
