@@ -124,7 +124,7 @@ If the opening scene changes, copy the boxes printed by the renderer (also in `a
 
 ## Copyright
 
-© 2026 KREHAN | INTELLIGENCE AUGMENTED. Method, concept, texts, design and images — all rights reserved. No reuse, redistribution or adaptation without written permission. (Fonts in `assets/fonts` and `tools/fonts` keep their own open licenses.)
+© 2026 KREHAN | INTELLIGENCE AUGMENTED · Methodology, conceptual data collection and design (Methodik, konzeptionelle Datenerhebung und Gestaltung). Fonts in `assets/fonts` and `tools/fonts` keep their own open licenses.
 
 ---
 © KREHAN | INTELLIGENCE AUGMENTED · *Where human judgement meets frontier intelligence.*

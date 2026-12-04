@@ -5,7 +5,8 @@
 **Decision:** the first photograph of the homepage (flipchart “AI landscape – eine gemeinsame Sprache und Vorgehensweise finden”, agenda incl. “Input Ingomar”, original handwriting) stays — as the opening and final photo montage, in the app and in the repository. All other real workshop photographs are removed from the repository **including its Git history**.
 
 - Opening scene = the original montage (real upper flipchart + composited cards *I think / I have made a strategy.*) plus the yellow sticky note *Next steps: Define next steps.*; final scene = the same montage board, transformed. Labelled “Photo montage · Illustrative example” / “Fotomontage · Illustratives Beispiel”. Seven workshop boards stay fully synthetic.
-- Copyright: discreet line in the first view (“© 2026 KREHAN | INTELLIGENCE AUGMENTED · Method, concept and design. All rights reserved.”), small © mark in both montage images, `author`/`copyright` meta tags, notice in the appendix and README.
+- Opening and final photo are shown in full again (no crop; the “AI landscape” heading and the original handwriting are visible).
+- Copyright: discreet line in the first view (“© 2026 KREHAN | INTELLIGENCE AUGMENTED · Methodik, konzeptionelle Datenerhebung und Gestaltung” — deliberately without “all rights reserved”), small © mark in both montage images, `author`/`copyright` meta tags, notice in the appendix and README.
 - Purged from the GitHub repository and its history (history of `less-bingo-more-strategy/` squashed into one commit; previous commits 8436989, 4db2ce0, 11d3726 replaced):
   - `assets/original-workshop.jpg` — unedited pinboard photo (lower part with the real yellow workshop cards)
   - `assets/originals/pinboard.jpg` (+ `-thumb`) — pinboard with moderation cards
