@@ -4,10 +4,12 @@ Synthetic workshop photographs for KREHAN | INTELLIGENCE AUGMENTED.
 Everything is rendered from scratch (no real photographs): room, moderation
 boards with metal frames, flipcharts, crumpled paper, moderation cards,
 sticky notes, pins, several handwritings, marker strokes, perspective,
-light fall-off, depth blur and phone-camera grain.
+light fall-off, depth blur, foreground table, lens distortion,
+chromatic aberration, sensor noise and a discreet "synthetic" mark.
 
 Output (assets/):
-  workshop/board-01..07.jpg (+ -thumb.jpg)   seven themed "management bingo" boards
+  workshop-board-01..06.jpg (+ -thumb.jpg)   six boards of ONE fictitious hospital leadership retreat
+                                             (same seminar room, same materials, phone-camera look)
   optional ("open"/"final"): scenes/synthetic-*.jpg, a fully synthetic variant of the story scenes
   (the app uses the photo montages built by tools/finish_montages.py instead)
 
@@ -210,7 +212,8 @@ def put_card(img, text, cx, cy, w, h, color, rng, key="kalam", size=56, ink="bla
     c = card(w, h, color, rng, kind, oval)
     padx = w * (.15 if oval else .08); pady = h * (.18 if oval else .12)
     if kind == "note": pady = min(h * .16, w * .11); padx = w * .07
-    write(c, text, (padx, pady, w - 2 * padx, h - 2 * pady), key, size, ink, rng, lh=lh)
+    top = max(pady, 46) if (pinned and kind == "card" and not oval) else pady   # keep the pin head clear of the writing
+    write(c, text, (padx, top, w - 2 * padx, h - top - pady), key, size, ink, rng, lh=lh)
     place(img, c, cx, cy, rot, (7, 13, 11, .5) if kind == "card" else (6, 16, 14, .45))
     if pinned:
         a = math.radians(-rot); px = cx + (-(h / 2 - 24)) * -math.sin(a); py = cy - (h / 2 - 24) * math.cos(a)
@@ -299,10 +302,108 @@ def legs(img, quad, floor_px, kind, rng):
         d.line([(cx + 60, by - 40), (x2 + 60, floor_px)], fill=col, width=18)
         d.line([(cx, by - 40), (cx + 20, floor_px - 40)], fill=(50, 52, 56, 255), width=14)
 
-def compose(board, quad, size, rng, out, floor_y=None, kind="pinboard", window="left", wall=(214, 208, 198),
-            dof=("y", .0), light=(.2, .25), warm=(1.035, 1.0, .95), expo=1.0):
+ROOM_WALL = (212, 206, 196)          # one seminar room for the whole (fictitious) session
+ROOM_FLOOR = (92, 90, 96)
+
+def window_strip(img, rng, side="left", frac=.11):
+    """Bright, slightly overexposed window edge with a mullion - same room on every board."""
+    W, H = img.size
+    w = int(W * frac); x0 = 0 if side == "left" else W - w
+    a = np.ones((H, w, 3), np.float32) * np.array((246, 247, 244), np.float32)
+    a += grain(w, H, 2, rng, 1)[..., None]
+    t = np.linspace(0, 1, w)[None, :] if side == "left" else np.linspace(1, 0, w)[None, :]
+    a *= (1.0 - .05 * t)[..., None]
+    win = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+    d = ImageDraw.Draw(win)
+    fx = w - 26 if side == "left" else 4
+    d.rectangle((fx, 0, fx + 22, H), fill=(198, 196, 190, 255))          # frame
+    d.rectangle((0, int(H * .46), w, int(H * .46) + 18), fill=(206, 204, 198, 255))  # transom
+    win = win.filter(ImageFilter.GaussianBlur(3.5))
+    img.alpha_composite(win, (x0, 0))
+
+def table_fg(img, rng, top, cup_x=.2, marker_x=.62, sheet_x=.42):
+    """Out-of-focus table edge in the foreground: laminate, paper cup, marker, handout."""
+    W, H = img.size
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    h = H - top
+    a = np.ones((h, W, 3), np.float32) * np.array((224, 222, 216), np.float32)
+    a *= np.linspace(1.02, .82, h)[:, None, None]
+    a += grain(W, h, 3, rng, 1)[..., None]
+    lay.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"), (0, top))
+    d = ImageDraw.Draw(lay)
+    d.rectangle((0, top - 10, W, top + 4), fill=(170, 168, 162, 255))     # table edge
+    d.line((0, top - 10, W, top - 10), fill=(240, 240, 236, 255), width=3)
+    # handout sheet
+    sh = Image.new("RGBA", (int(W * .32), int(h * 1.3)), (246, 246, 242, 255)); sd = ImageDraw.Draw(sh)
+    for k in range(9): sd.line((40, 60 + k * 34, sh.width - 60 - (k % 3) * 70, 60 + k * 34), fill=(150, 150, 156, 255), width=6)
+    sh = sh.rotate(rng.uniform(-14, -6), expand=True, resample=Image.BICUBIC)
+    lay.alpha_composite(sh, (int(W * sheet_x), top + 26))
+    # marker pen
+    mk = Image.new("RGBA", (360, 46), (0, 0, 0, 0)); md = ImageDraw.Draw(mk)
+    md.rounded_rectangle((0, 4, 270, 42), radius=14, fill=(34, 34, 38, 255))
+    md.rounded_rectangle((262, 0, 360, 46), radius=16, fill=(40, 70, 160, 255))
+    mk = mk.rotate(rng.uniform(8, 22), expand=True, resample=Image.BICUBIC)
+    lay.alpha_composite(mk, (int(W * marker_x), top + int(h * .25)))
+    # paper cup
+    cx = int(W * cup_x); cw, ch = 190, 250; cy = H - ch + 40
+    d.polygon([(cx, cy), (cx + cw, cy), (cx + cw - 28, cy + ch), (cx + 28, cy + ch)], fill=(244, 242, 236, 255))
+    d.polygon([(cx + 8, cy + 70), (cx + cw - 8, cy + 70), (cx + cw - 20, cy + 150), (cx + 20, cy + 150)], fill=(150, 108, 70, 255))
+    d.ellipse((cx - 4, cy - 26, cx + cw + 4, cy + 26), fill=(232, 230, 224, 255))
+    d.ellipse((cx + 10, cy - 16, cx + cw - 10, cy + 16), fill=(70, 46, 30, 255))
+    sm = Image.new("L", (W, H), 0); sm.paste(lay.split()[3], (0, -18))
+    shadow(img, sm.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * .35)))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(10)))
+
+def camera(rgb, rng, tilt=0.0, k1=.045, ca=.0009):
+    """Phone-camera look: slight tilt, barrel distortion, lateral chromatic aberration,
+    luminance-dependent sensor noise, mild processing (denoise + sharpen), tone curve."""
+    from scipy.ndimage import map_coordinates
+    a = np.asarray(rgb).astype(np.float32) / 255
+    H, W = a.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    cx, cy = (W - 1) / 2, (H - 1) / 2; r0 = math.hypot(cx, cy)
+    th = math.radians(tilt); ct, st = math.cos(th), math.sin(th)
+    xn, yn = (xx - cx) / r0, (yy - cy) / r0
+    xr, yr = xn * ct - yn * st, xn * st + yn * ct
+    r2 = xr * xr + yr * yr
+    zoom = 1 + k1 * .55 + abs(math.sin(th)) * .9
+    out = np.empty_like(a)
+    for c, s in zip(range(3), (1 + ca, 1.0, 1 - ca)):
+        f = (1 + k1 * r2) * s / zoom
+        out[..., c] = map_coordinates(a[..., c], [cy + yr * f * r0, cx + xr * f * r0], order=1, mode="reflect")
+    lum = out.mean(axis=2, keepdims=True)
+    sig = .010 + .022 * (1 - lum)
+    n = rng.normal(0, 1, (H, W, 1)).astype(np.float32) * sig
+    chroma = np.stack([np.asarray(Image.fromarray(np.clip(rng.normal(128, 40, (H // 2, W // 2)), 0, 255).astype(np.uint8))
+                       .resize((W, H), Image.BILINEAR).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32) / 255 - .5
+                       for _ in range(2)], -1)
+    out = out + n
+    out[..., 0] += chroma[..., 0] * .018; out[..., 2] += chroma[..., 1] * .018
+    out = .022 + out * .968                          # lifted blacks (phone HDR)
+    out = .5 + (out - .5) * 1.05                     # gentle contrast
+    img = Image.fromarray(np.clip(out * 255, 0, 255).astype(np.uint8))
+    img = img.filter(ImageFilter.GaussianBlur(.6)).filter(ImageFilter.UnsharpMask(radius=1.6, percent=55, threshold=2))
+    return img
+
+_WM = None
+def watermark(img, text="Synthetisches Beispiel · Synthetic example"):
+    global _WM
+    if _WM is None:
+        for p in ("/System/Library/Fonts/Helvetica.ttc", "/System/Library/Fonts/Supplemental/Arial.ttf"):
+            if os.path.exists(p): _WM = ImageFont.truetype(p, 22); break
+        else: _WM = ImageFont.load_default()
+    im = img.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    tw = d.textlength(text, font=_WM); x, y = im.width - tw - 26, im.height - 44
+    d.rounded_rectangle((x - 12, y - 6, x + tw + 12, y + 30), radius=6, fill=(0, 0, 0, 70))
+    d.text((x, y), text, font=_WM, fill=(255, 255, 255, 190))
+    im.alpha_composite(lay); return im.convert("RGB")
+
+def compose(board, quad, size, rng, out, floor_y=None, kind="pinboard", window="left", wall=ROOM_WALL,
+            dof=("y", .0), light=(.2, .25), warm=(1.04, 1.0, .94), expo=1.0, table=None, win_strip=None,
+            tilt=0.0, mark=True):
     W, H = size
-    img = room(W, H, rng, wall, floor_y, window=window)
+    img = room(W, H, rng, wall, floor_y, floor=ROOM_FLOOR, window=window)
+    if win_strip: window_strip(img, rng, win_strip)
     if floor_y: legs(img, quad, int(floor_y * H) + 40, kind, rng)
     bw, bh = board.size
     c = coeffs([(0, 0), (bw, 0), (bw, bh), (0, bh)], quad)
@@ -311,74 +412,75 @@ def compose(board, quad, size, rng, out, floor_y=None, kind="pinboard", window="
     shadow(img, sm.filter(ImageFilter.GaussianBlur(34)).point(lambda v: int(v * .42)))
     img.alpha_composite(warped)
     rgb = img.convert("RGB")
-    # depth of field
     axis, amt = dof
     if amt:
         bl = rgb.filter(ImageFilter.GaussianBlur(2.4))
         g = np.linspace(0, 1, W if axis == "x" else H); g = np.clip((g - (1 - amt)) / amt, 0, 1) ** 1.5
         m = (g[None, :] * np.ones((H, 1))) if axis == "x" else (g[:, None] * np.ones((1, W)))
         rgb = Image.composite(bl, rgb, Image.fromarray((m * 255).astype(np.uint8)))
+    if table:
+        t = rgb.convert("RGBA"); table_fg(t, rng, int(table * H)); rgb = t.convert("RGB")
     a = np.asarray(rgb).astype(np.float32)
     yy = np.linspace(0, 1, H)[:, None]; xx = np.linspace(0, 1, W)[None, :]
     lx, ly = light
-    lamp = 1.06 - .16 * np.sqrt((xx - lx) ** 2 + (yy - ly) ** 2)
-    vig = 1 - .22 * (((xx - .5) * 1.6) ** 2 + ((yy - .5) * 1.4) ** 2)
-    a *= (lamp * vig * expo)[..., None]
+    lamp = 1.07 - .17 * np.sqrt((xx - lx) ** 2 + (yy - ly) ** 2)
+    glare = .05 * np.exp(-(((xx - lx) / .18) ** 2 + ((yy - ly) / .12) ** 2))      # soft reflection of the ceiling light
+    vig = 1 - .26 * (((xx - .5) * 1.6) ** 2 + ((yy - .5) * 1.4) ** 2)
+    a = a * (lamp * vig * expo)[..., None] + (glare * 255)[..., None]
     a *= np.array(warm, np.float32)
-    lum = grain(W, H, 3.4, rng)
-    a += lum[..., None] + grain(W, H, 1.3, rng)[..., None] * np.array([1, -.5, .6], np.float32)
-    rgb = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.55))
-    rgb = rgb.filter(ImageFilter.UnsharpMask(radius=1.4, percent=40, threshold=2))
-    rgb.save(os.path.join(ASSETS, out), quality=82, optimize=True, progressive=True)
+    rgb = camera(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), rng, tilt=tilt)
+    if mark: rgb = watermark(rgb)
+    rgb.save(os.path.join(ASSETS, out), quality=84, optimize=True, progressive=True)
     return rgb, fwd([(0, 0), (bw, 0), (bw, bh), (0, bh)], quad)
 
 def thumb(img, name):
-    t = img.copy(); t.thumbnail((520, 700)); t.save(os.path.join(ASSETS, name), quality=78, optimize=True)
+    t = img.copy(); t.thumbnail((520, 700)); t.save(os.path.join(ASSETS, name), quality=80, optimize=True)
 
 HANDS = ["kalam", "caveat", "patrick", "gochi", "indie", "shadows", "arch"]
+OUT = "workshop-board-{:02d}.jpg"
+def save_pair(n, img): thumb(img, OUT.format(n).replace(".jpg", "-thumb.jpg"))
 
-# ============================================================ BOARD 01  Leadership & Accountability
+# ============================================================ BOARD 01  Leadership & Accountability (moderation board, cards in two columns)
 def board01():
     rng = np.random.default_rng(101); random.seed(101)
     b = pinboard(1500, 1900, rng, felt=(146, 154, 162))
     put_card(b, "LEADERSHIP & ACCOUNTABILITY", 750, 170, 1060, 150, "white", rng, key="marker", size=64, rot=-.6)
     items = [("Verantwortung übernehmen", "pink"), ("Leadership stärken", "yellow"), ("Ownership fördern", "blue"),
-             ("Commitment sicherstellen", "green"), ("Empowerment ermöglichen", "violet"), ("Führungskultur weiterentwickeln", "yellow"),
-             ("Vorbildfunktion wahrnehmen", "orange"), ("Gemeinsam Verantwortung tragen", "pink")]
+             ("Commitment sicherstellen", "green"), ("Vorbildfunktion wahrnehmen", "orange"), ("Empowerment ermöglichen", "violet"),
+             ("Führungskultur weiterentwickeln", "yellow"), ("Verantwortung gemeinsam tragen", "pink")]
     for i, (t, c) in enumerate(items):
         col, row = i % 2, i // 2
         cx = 430 + col * 640 + rng.uniform(-40, 40) + (40 if row % 2 else 0)
         cy = 470 + row * 335 + rng.uniform(-30, 30)
         put_card(b, t, cx, cy, 520, 230, c, rng, key=HANDS[i % len(HANDS)], size=70, ink=random.choice(["black", "blue", "black"]))
     W, H = 1500, 2000
-    quad = [(80, 150), (1430, 105), (1460, 1820), (60, 1850)]
-    img, _ = compose(b, quad, (W, H), rng, "workshop/board-01.jpg", floor_y=.95, light=(.15, .2))
-    thumb(img, "workshop/board-01-thumb.jpg")
+    quad = [(230, 210), (1400, 150), (1430, 1720), (250, 1770)]
+    img, _ = compose(b, quad, (W, H), rng, OUT.format(1), floor_y=.9, light=(.18, .2), win_strip="left", tilt=-.8, dof=("x", .12))
+    save_pair(1, img)
 
-# ============================================================ BOARD 02  Communication & Collaboration (flipchart)
+# ============================================================ BOARD 02  Communication & Collaboration (flipchart, sticky notes)
 def board02():
     rng = np.random.default_rng(202); random.seed(202)
     fc, (ox, oy) = flipchart(1300, 1820, rng, grid=True)
-    write(fc, "Kommunikation & Zusammenarbeit", (ox + 80, oy + 70, 1080, 140), "kalamb", 84, "blue", rng, wobble=1)
+    write(fc, "Communication & Collaboration", (ox + 80, oy + 70, 1080, 140), "kalamb", 84, "blue", rng, wobble=1)
     strokes(fc, rng, "blue", 7, lambda d, w: d.line(wobbly([(ox + 140, oy + 225), (ox + 1100, oy + 215)], rng, 2), fill=255, width=w))
-    items = [("Silos aufbrechen", "yellow"), ("Schnittstellen optimieren", "blue"), ("Kommunikationsstrategie etablieren", "pink"),
-             ("Abteilungsübergreifenden Austausch fördern", "green"), ("Stakeholder besser einbinden", "orange"),
-             ("Transparenz schaffen", "yellow"), ("Synergien nutzen", "pink"), ("Gemeinsames Verständnis entwickeln", "blue")]
+    items = [("Silos aufbrechen", "yellow"), ("Kommunikationsstrategie etablieren", "pink"),
+             ("Abteilungsübergreifende Zusammenarbeit stärken", "green"), ("Schnittstellen optimieren", "blue"),
+             ("Synergien nutzen", "pink"), ("Stakeholder besser einbinden", "orange"),
+             ("Transparenz schaffen", "yellow"), ("Alle Beteiligten abholen", "blue")]
     pos = [(340, 430), (910, 450), (330, 740), (920, 730), (350, 1040), (900, 1050), (330, 1340), (910, 1350)]
     for (t, c), (x, y), k in zip(items, pos, ["gochi", "caveat", "kalam", "patrick", "indie", "caveat", "arch", "kalam"]):
         put_card(fc, t, ox + x + rng.uniform(-15, 15), oy + y + rng.uniform(-12, 12), 480, 250, c, rng,
                  key=k, size=64, kind="note", pinned=False, rot=rng.uniform(-5, 5))
-    strokes(fc, rng, "red", 7, lambda d, w: (arrow(d, w, (ox + 560, oy + 1420), (ox + 650, oy + 1400), rng),
-                                              ellipse_stroke(d, w, (ox + 630, oy + 1190, ox + 1190, oy + 1510), rng)))
+    strokes(fc, rng, "red", 7, lambda d, w: ellipse_stroke(d, w, (ox + 630, oy + 1190, ox + 1190, oy + 1510), rng))
     write(fc, "!!", (ox + 1120, oy + 1110, 120, 120), "marker", 90, "red", rng)
-    write(fc, "wichtig!", (ox + 160, oy + 1560, 520, 110), "caveat", 76, "red", rng, align="left")
     W, H = 1500, 2000
-    quad = [(200, 230), (1270, 190), (1330, 1780), (170, 1740)]
-    img, _ = compose(fc, quad, (W, H), rng, "workshop/board-02.jpg", floor_y=.93, kind="flipchart", window="right",
-                     wall=(206, 204, 198), dof=("x", .25), light=(.8, .2))
-    thumb(img, "workshop/board-02-thumb.jpg")
+    quad = [(260, 200), (1250, 170), (1300, 1640), (230, 1610)]
+    img, _ = compose(fc, quad, (W, H), rng, OUT.format(2), floor_y=.86, kind="flipchart", window="left",
+                     dof=("x", .25), light=(.22, .2), table=.88, tilt=.9)
+    save_pair(2, img)
 
-# ============================================================ BOARD 03  Patient Experience & Quality (kraft paper, landscape)
+# ============================================================ BOARD 03  Patient Experience & Quality (kraft paper, cluster, dot voting)
 def board03():
     rng = np.random.default_rng(303); random.seed(303)
     b = pinboard(2000, 1500, rng, felt=(140, 146, 150))
@@ -386,31 +488,29 @@ def board03():
     b.alpha_composite(kraft, (60, 60))
     for x in (120, 1880): pin(b, x, 100, rng)
     cx, cy = 1000, 720
-    put_card(b, "Patient Experience & Qualität", cx, cy, 560, 300, "white", rng, key="marker", size=58, oval=True, pinned=False, rot=-2)
+    put_card(b, "Patient Experience & Quality", cx, cy, 560, 300, "white", rng, key="marker", size=58, oval=True, pinned=False, rot=-2)
     pin(b, cx, cy - 120, rng)
     items = [("Patientenzentrierung stärken", "yellow"), ("Patient Journey optimieren", "green"), ("Versorgungsqualität verbessern", "blue"),
-             ("Exzellenz leben", "pink"), ("Patientensicherheit nachhaltig fördern", "yellow"), ("Serviceorientierung ausbauen", "orange"),
-             ("Qualität sichtbar machen", "green"), ("Versorgung ganzheitlich denken", "blue")]
+             ("Exzellenz leben", "pink"), ("Patientensicherheit fördern", "yellow"), ("Qualität sichtbar machen", "orange"),
+             ("Serviceorientierung ausbauen", "green"), ("Versorgung ganzheitlich denken", "blue")]
     spots = []
     for i, (t, c) in enumerate(items):
         ang = -math.pi / 2 + i * 2 * math.pi / 8 + rng.uniform(-.12, .12)
-        x = cx + 720 * math.cos(ang); y = cy + 470 * math.sin(ang)
-        spots.append((x, y))
+        spots.append((cx + 720 * math.cos(ang), cy + 470 * math.sin(ang)))
     strokes(b, rng, "black", 6, lambda d, w: [d.line(wobbly([(cx + 300 * math.cos(math.atan2(y - cy, x - cx)), cy + 170 * math.sin(math.atan2(y - cy, x - cx))), ((x + cx) / 2 + (x - cx) * .25, (y + cy) / 2 + (y - cy) * .25)], rng, 2), fill=255, width=w) for x, y in spots])
     for (t, c), (x, y), i in zip(items, spots, range(8)):
         put_card(b, t, x, y, 440, 200, c, rng, key=HANDS[(i + 2) % 7], size=60, ink="black" if i % 3 else "blue")
-    # dot voting stickers
     d = ImageDraw.Draw(b)
-    for (x, y), n in zip(spots, [3, 1, 4, 0, 2, 0, 5, 1]):
+    for (x, y), n in zip(spots, [3, 1, 4, 0, 2, 0, 5, 1]):          # dot-voting stickers
         for k in range(n):
             px, py = x + 120 + k * 34 - 60, y + 72
             d.ellipse((px - 14, py - 14, px + 14, py + 14), fill=(214, 46, 60, 255) if k % 2 else (36, 150, 84, 255))
     W, H = 2000, 1500
-    quad = [(120, 140), (1900, 210), (1880, 1330), (100, 1400)]
-    img, _ = compose(b, quad, (W, H), rng, "workshop/board-03.jpg", light=(.3, .15), dof=("x", .3), wall=(200, 198, 192))
-    thumb(img, "workshop/board-03-thumb.jpg")
+    quad = [(150, 150), (1860, 230), (1840, 1270), (130, 1330)]
+    img, _ = compose(b, quad, (W, H), rng, OUT.format(3), light=(.25, .15), dof=("x", .3), tilt=-.5)
+    save_pair(3, img)
 
-# ============================================================ BOARD 04  Operational Excellence (flipchart table, empty "Wer?")
+# ============================================================ BOARD 04  Operational Excellence (flipchart table, empty "Wer?" column)
 def board04():
     rng = np.random.default_rng(404); random.seed(404)
     fc, (ox, oy) = flipchart(1300, 1820, rng, grid=False, base=(244, 243, 239))
@@ -424,19 +524,18 @@ def board04():
     for txt, x0, x1 in [("Thema", cols[0], cols[1]), ("Wer?", cols[1], cols[2]), ("Bis wann?", cols[2], cols[3])]:
         write(fc, txt, (x0 + 10, T + 10, x1 - x0 - 20, 90), "kalamb", 58, "blue", rng)
     items = [("Prozesse verschlanken", "yellow"), ("Effizienzpotenziale heben", "pink"), ("Ressourcen optimal einsetzen", "green"),
-             ("Doppelstrukturen vermeiden", "orange"), ("Schnittstellenverluste reduzieren", "blue"), ("Agilität erhöhen", "yellow"),
-             ("Nachhaltige Strukturen schaffen", "pink"), ("Performance verbessern", "green")]
+             ("Doppelstrukturen vermeiden", "orange"), ("Agilität erhöhen", "blue"), ("Performance verbessern", "yellow"),
+             ("Nachhaltige Strukturen schaffen", "pink"), ("Low-Hanging Fruits identifizieren", "green")]
     for i, (t, c) in enumerate(items):
         put_card(fc, t, cols[0] + 330 + rng.uniform(-14, 14), rows[1] + 86 + i * 172 + rng.uniform(-6, 6), 590, 146, c, rng,
-                 key=["patrick", "kalam", "gochi", "caveat"][i % 4], size=56, kind="note", pinned=False, rot=rng.uniform(-2.5, 2.5))
+                 key=["patrick", "kalam", "gochi", "caveat", "patrick", "kalam", "gochi", "kalam"][i], size=56, kind="note", pinned=False, rot=rng.uniform(-2.5, 2.5))
     write(fc, "?", (cols[1] + 50, rows[3] + 10, 140, 150), "kalam", 110, "black", rng)
-    write(fc, "tbd", (cols[2] + 30, rows[5] + 25, 220, 120), "caveat", 80, "grey", rng)
     write(fc, "?", (cols[1] + 70, rows[7] + 10, 140, 150), "gochi", 100, "red", rng)
-    write(fc, "alle", (cols[1] + 30, rows[8] + 25, 190, 120), "caveat", 74, "blue", rng)
     W, H = 1500, 2000
-    quad = [(150, 170), (1350, 230), (1310, 1840), (190, 1800)]
-    img, _ = compose(fc, quad, (W, H), rng, "workshop/board-04.jpg", floor_y=.95, kind="flipchart", light=(.25, .3), dof=("x", .2), expo=1.02)
-    thumb(img, "workshop/board-04-thumb.jpg")
+    quad = [(170, 150), (1330, 210), (1300, 1700), (200, 1670)]
+    img, _ = compose(fc, quad, (W, H), rng, OUT.format(4), floor_y=.9, kind="flipchart", light=(.25, .3), dof=("x", .2),
+                     expo=1.02, table=.9, win_strip="right", tilt=-.6)
+    save_pair(4, img)
 
 # ============================================================ BOARD 05  Digital Transformation & Innovation (mind map)
 def board05():
@@ -446,73 +545,44 @@ def board05():
     b.alpha_composite(sheet, (50, 50))
     tape(b, 220, 60, 200, 56, 4, rng); tape(b, 1290, 60, 200, 56, -3, rng)
     cx, cy = 750, 950
-    items = [("Digitalisierung vorantreiben", "blue"), ("Innovation ermöglichen", "green"), ("KI-Potenziale nutzen", "violet"),
-             ("Digitale Kompetenzen stärken", "blue"), ("Zukunftsfähigkeit sicherstellen", "green"), ("Change aktiv gestalten", "yellow"),
+    items = [("Digitalisierung vorantreiben", "blue"), ("KI-Potenziale nutzen", "violet"), ("Innovation ermöglichen", "green"),
+             ("Change aktiv gestalten", "yellow"), ("Digitale Kompetenzen stärken", "blue"), ("Zukunftsfähigkeit sicherstellen", "green"),
              ("Datenbasierte Entscheidungen fördern", "blue"), ("Transformation beschleunigen", "pink")]
     spots = [(cx + 520 * math.cos(-math.pi / 2 + i * math.pi / 4 + rng.uniform(-.1, .1)), cy + 700 * math.sin(-math.pi / 2 + i * math.pi / 4 + rng.uniform(-.1, .1))) for i in range(8)]
     strokes(b, rng, "green", 7, lambda d, w: [d.line(wobbly([(cx, cy), (x, y)], rng, 3), fill=255, width=w) for x, y in spots])
     put_card(b, "DIGITAL TRANSFORMATION & INNOVATION", cx, cy, 520, 330, "white", rng, key="marker", size=56, oval=True, pinned=False, rot=1.5)
     pin(b, cx, cy - 140, rng)
     for (t, c), (x, y), i in zip(items, spots, range(8)):
-        put_card(b, t, x, y, 400, 190, c, rng, key=HANDS[(i + 4) % 7], size=58)
-    write(b, "2030?!", (1080, 1680, 340, 140), "caveat", 96, "red", rng)
+        put_card(b, t, x, y, 410, 215, c, rng, key=HANDS[(i + 4) % 7], size=58)
     W, H = 1500, 2000
-    quad = [(40, 60), (1480, 120), (1420, 1900), (90, 1960)]
-    img, _ = compose(b, quad, (W, H), rng, "workshop/board-05.jpg", light=(.7, .15), window="right", dof=("y", .2))
-    thumb(img, "workshop/board-05-thumb.jpg")
+    quad = [(110, 120), (1400, 170), (1360, 1830), (150, 1880)]
+    img, _ = compose(b, quad, (W, H), rng, OUT.format(5), light=(.3, .15), dof=("y", .2), tilt=.7)
+    save_pair(5, img)
 
-# ============================================================ BOARD 06  Strategic Alignment (strategy house)
+# ============================================================ BOARD 06  Strategic Alignment & Next Steps (+ "Next steps: Define next steps.")
 def board06():
-    rng = np.random.default_rng(606); random.seed(606)
-    fc, (ox, oy) = flipchart(1300, 1820, rng, grid=True)
-    write(fc, "Strategic Alignment", (ox + 100, oy + 40, 1050, 130), "kalamb", 80, "black", rng)
-    L, R = ox + 60, ox + 1200; roof_y, base_y = oy + 520, oy + 1460
-    def house(d, w):
-        d.line(wobbly([(L - 30, roof_y), ((L + R) / 2, oy + 200), (R + 30, roof_y), (L - 30, roof_y)], rng, 3), fill=255, width=w)
-        for k in range(5):
-            x = L + k * (R - L) / 4
-            if k in (0, 4): d.line(wobbly([(x, roof_y), (x, base_y)], rng, 2), fill=255, width=w)
-        d.line(wobbly([(L - 30, base_y), (R + 30, base_y), (R + 30, base_y + 230), (L - 30, base_y + 230), (L - 30, base_y)], rng, 3), fill=255, width=w)
-    strokes(fc, rng, "blue", 8, house)
-    write(fc, "VISION", ((L + R) / 2 - 160, oy + 300, 320, 90), "marker", 62, "blue", rng)
-    put_card(fc, "Gemeinsames Zielbild entwickeln", (L + R) / 2, roof_y - 60, 430, 150, "yellow", rng, key="kalam", size=52, kind="note", pinned=False, rot=-2)
-    pil = [("Strategische Prioritäten schärfen", "pink"), ("Vision gemeinsam leben", "blue"), ("Nachhaltigen Mehrwert schaffen", "green"), ("Strategische Roadmap entwickeln", "orange")]
-    for k, (t, c) in enumerate(pil):
-        x = L + (k + .5) * (R - L) / 4
-        put_card(fc, t, x + rng.uniform(-6, 6), (roof_y + base_y) / 2 + rng.uniform(-30, 30), 262, 540, c, rng,
-                 key=["caveat", "patrick", "caveat", "kalam"][k], size=60, kind="note", pinned=False, rot=rng.uniform(-3, 3))
-    fnd = [("Alle Stakeholder mitnehmen", "yellow"), ("Zukunft gemeinsam gestalten", "green"), ("Maßnahmen konsequent umsetzen", "pink")]
-    for k, (t, c) in enumerate(fnd):
-        put_card(fc, t, L + 195 + k * 375, base_y + 115, 350, 200, c, rng, key=["caveat", "kalam", "patrick"][k], size=56, kind="note", pinned=False, rot=rng.uniform(-4, 4))
-    W, H = 1500, 2000
-    quad = [(240, 260), (1250, 300), (1280, 1760), (210, 1730)]
-    img, _ = compose(fc, quad, (W, H), rng, "workshop/board-06.jpg", floor_y=.9, kind="flipchart", light=(.3, .1), wall=(210, 206, 200), dof=("y", .18))
-    thumb(img, "workshop/board-06-thumb.jpg")
-
-# ============================================================ BOARD 07  Executive summary (+ Next steps note)
-def board07():
     rng = np.random.default_rng(707); random.seed(707)
     b = pinboard(1500, 1950, rng, felt=(144, 150, 156))
     sheet = paper(1400, 1850, (241, 240, 234), rng, crumple=.9, folds=2).convert("RGBA")
     b.alpha_composite(sheet, (50, 50))
     tape(b, 240, 62, 210, 58, 3, rng); tape(b, 1270, 58, 210, 58, -4, rng)
-    write(b, "Executive Summary", (180, 110, 1140, 150), "marker", 88, "black", rng)
-    strokes(b, rng, "black", 7, lambda d, w: d.line(wobbly([(260, 265), (1250, 255)], rng, 2), fill=255, width=w))
-    items = [("Das müssen wir gesamthaft denken.", "yellow"), ("Wir brauchen einen holistischen Ansatz.", "blue"),
-             ("Wir müssen ins Doing kommen.", "green"), ("Das sollten wir strategisch aufsetzen.", "pink"),
-             ("Wir brauchen ein gemeinsames Commitment.", "orange"), ("Das müssen wir noch einmal challengen.", "violet"),
-             ("Wir sollten hier die Low-Hanging Fruits identifizieren.", "green"), ("Wir müssen alle Beteiligten abholen.", "yellow")]
+    write(b, "Strategic Alignment & Next Steps", (150, 110, 1200, 150), "marker", 80, "black", rng)
+    strokes(b, rng, "black", 7, lambda d, w: d.line(wobbly([(220, 265), (1290, 255)], rng, 2), fill=255, width=w))
+    items = [("Gemeinsames Zielbild entwickeln", "yellow"), ("Strategische Prioritäten schärfen", "blue"),
+             ("Vision gemeinsam leben", "green"), ("Nachhaltigen Mehrwert schaffen", "pink"),
+             ("Einen holistischen Ansatz verfolgen", "orange"), ("Alle Stakeholder mitnehmen", "violet")]
     for i, (t, c) in enumerate(items):
         col, row = i % 2, i // 2
-        put_card(b, t, 430 + col * 650 + rng.uniform(-30, 30), 440 + row * 285 + rng.uniform(-20, 20), 560, 220, c, rng,
+        put_card(b, t, 430 + col * 650 + rng.uniform(-30, 30), 430 + row * 270 + rng.uniform(-18, 18), 560, 210, c, rng,
                  key=HANDS[i % 7], size=58, ink="black" if i % 2 else "blue")
-    put_card(b, "Das nehmen wir ins nächste Meeting mit.", 660, 1640, 840, 250, "pink", rng, key="kalamb", size=74, rot=-1.2)
-    strokes(b, rng, "red", 8, lambda d, w: ellipse_stroke(d, w, (190, 1470, 1130, 1810), rng))
-    put_card(b, "Next steps:\nDefine next steps.", 1300, 1700, 290, 280, "yellow", rng, key="caveat", size=66, kind="note", pinned=False, rot=7)
+    put_card(b, "Ins Doing kommen", 760 + rng.uniform(-20, 20), 1235, 520, 210, "green", rng, key="gochi", size=66, ink="blue", rot=2.6)
+    put_card(b, "Das nehmen wir ins nächste Meeting mit", 640, 1600, 820, 240, "pink", rng, key="kalamb", size=72, rot=-1.2)
+    strokes(b, rng, "red", 8, lambda d, w: ellipse_stroke(d, w, (170, 1440, 1110, 1770), rng))
+    put_card(b, "Next steps:\nDefine next steps.", 1290, 1700, 290, 280, "yellow", rng, key="caveat", size=66, kind="note", pinned=False, rot=7)
     W, H = 1500, 2000
-    quad = [(70, 40), (1440, 90), (1470, 1950), (40, 1980)]
-    img, _ = compose(b, quad, (W, H), rng, "workshop/board-07.jpg", light=(.2, .3), dof=("x", .15))
-    thumb(img, "workshop/board-07-thumb.jpg")
+    quad = [(120, 110), (1390, 160), (1410, 1740), (90, 1780)]
+    img, _ = compose(b, quad, (W, H), rng, OUT.format(6), floor_y=.93, light=(.2, .3), dof=("x", .15), table=.9, tilt=-.7)
+    save_pair(6, img)
 
 # ============================================================ OPENING / FINAL scene
 AGENDA = ["09:00 – Welcome & Strategic Alignment", "09:30 – Leadership & Transformation", "10:00 – Breakout Session",
@@ -590,8 +660,8 @@ def story(final):
 
 if __name__ == "__main__":
     import sys
-    which = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7"]  # "open"/"final": optional fully synthetic story scenes
+    which = sys.argv[1:] or ["1", "2", "3", "4", "5", "6"]  # "open"/"final": optional fully synthetic story scenes
     for w in which:
-        {"1": board01, "2": board02, "3": board03, "4": board04, "5": board05, "6": board06, "7": board07,
+        {"1": board01, "2": board02, "3": board03, "4": board04, "5": board05, "6": board06,
          "open": lambda: story(False), "final": lambda: story(True)}[w]()
         print("done", w)

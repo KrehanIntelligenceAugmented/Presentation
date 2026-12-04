@@ -19,9 +19,9 @@ An interactive, vertically scrolling storytelling experience that demonstrates a
 | `assets/scenes/opening.jpg` | **Opening scene** – photo montage: the upper flipchart with the agenda “AI landscape” is the author’s own workshop photograph (kept on purpose); composited below: `?`/`!` cards, the seven cards *I think / I have made a strategy.* and the yellow sticky note *Next steps: Define next steps.* (+ `opening-small.jpg`). |
 | `assets/scenes/final.jpg` | **Final scene** – the same montage board, transformed: *WE HAVE MADE A STRATEGY. TOGETHER.* (+ `final-small.jpg`). |
 | `assets/scenes/opening-sentence.jpg/.json` | Detail crop of the seven sentence cards + their exact positions (used for the “cards detach from the photo” animation, mirrored in `BOXES` in `index.html`). |
-| `assets/workshop/board-01…07.jpg` | Seven synthetic workshop boards (+ `-thumb.jpg`): B01 Leadership & Accountability · B02 Communication & Collaboration · B03 Patient Experience & Quality · B04 Operational Excellence · B05 Digital Transformation & Innovation · B06 Strategic Alignment · B07 Executive summary. |
+| `assets/workshop-board-01…06.jpg` | Six synthetic photographs (+ `-thumb.jpg`) of **one** fictitious hospital leadership retreat — same seminar room, same materials, phone-camera look, discreet mark “Synthetisches Beispiel · Synthetic example”: B01 Leadership & Accountability · B02 Communication & Collaboration · B03 Patient Experience & Quality · B04 Operational Excellence · B05 Digital Transformation & Innovation · B06 Strategic Alignment & Next Steps (with “Das nehmen wir ins nächste Meeting mit” and the sticky note “Next steps: Define next steps.”). The card phrases are illustrative, literature-informed management phrasing (recurring themes in AHA / IHI / AHRQ material) — not quotations and not frequency data. These six images are the only gallery used everywhere in the app. |
 | `assets/fonts/Kalam-Regular.ttf` | Handwriting font of the UI (SIL Open Font License, see `OFL-Kalam.txt`). |
-| `tools/make_synthetic.py` | Reproducible renderer for the seven synthetic boards (room, boards, flipcharts, paper, cards, sticky notes, pins, handwriting, perspective, light, grain). Deterministic seeds. |
+| `tools/make_synthetic.py` | Reproducible renderer for the six synthetic boards (room with window and out-of-focus table, boards, flipcharts, paper, cards, sticky notes, pins, handwriting, perspective, light, lens distortion, chromatic aberration, sensor noise). Deterministic seeds. |
 | `tools/finish_montages.py`, `tools/montage-src/` | Adds the sticky note and the discreet © mark to the two montages and writes the scene files + sentence crop. |
 | `tools/fonts/` | Handwriting fonts used by the renderer (Google Fonts, SIL OFL / Apache 2.0). |
 | `tools/build_standalone.py` | Builds the single-file version. |
@@ -49,7 +49,7 @@ URL parameters: `?mode=workshop` and `?lang=de` open the page directly in that s
 | # | Chapter | What happens |
 |---|---|---|
 | 00 | The illusion of strategy | Synthetic pinboard with `?`, `!`, `??`, `!?`, `???`, `…` and seven separate cards: **I think / I have made a strategy.** |
-| 01 | Capture reality | Animated smartphone capture; the photo becomes the input. Gallery of seven synthetic example workshop boards (shared lightbox with ‹ › navigation, `n / 9` counter, arrow keys, Esc). |
+| 01 | Capture reality | Animated smartphone capture; the photo becomes the input. Gallery of six synthetic example workshop boards (shared lightbox with ‹ › navigation, `n / 6` counter, arrow keys, Esc). |
 | 02 | Create the master prompt | Photo + prompt → any frontier model (model-agnostic mockup) → reflection document. Prompt: copy, edit, reset, expand. |
 | 03 | Deconstruct the obvious | The seven cards lift off the photograph and become six clickable reflection dimensions (both “I” cards → one dimension): I · THINK · HAVE · MADE→MAKE · A · STRATEGY — with stakeholder network, fact check (assumption / backed by data / unclear, Gemba hint, pre-mortem), maturity scale, Choice Cascade (company / public institution / hospital; opens on hospital), clickable PDCA, coherence architecture (Hoshin Kanri), classification aid, strategy kernel and vocabulary check. **Every card panel contains the team workspace:** ① position check with two sliders “where we think we are / where we actually are” and the gap (gap → task), ② annotations (add / edit / delete, type, name; decision state + rationale), ③ tasks & ownership (who, by when, what, result; status pill). Plain German wording for hospital managers, Lean terms kept (Gemba, PDCA, KVP, A3, Hoshin Kanri, Catchball, Soll-Ist). |
 | 04 | The human reflection loop | Interactive pipeline *7 cards → 6 dimensions → annotations → sharpened understanding → decisions*: animated count-up, flowing marker, live mini visualisations; each stage is clickable and opens a detail view (annotations per card, revision types, decision status cycling with think/actual bar per card); rows jump into the card's workspace. Below: annotations and decisions per card (both modes). |
@@ -70,7 +70,7 @@ URL parameters: `?mode=workshop` and `?lang=de` open the page directly in that s
 
 - **No simultaneous multi-user collaboration.** A static HTML page has no shared backend; use JSON export/import or the PDF.
 - **No live AI connection.** The AI analysis step is a clearly labelled mockup. The prompt is copied manually into a model your organisation has approved.
-- **Images:** the seven workshop boards are fully synthetic (procedurally rendered, labelled “Simulated workshop · Illustrative example”; no real institution, logo, person or workshop content). The opening and final scenes are photo montages on top of the author’s own flipchart photograph (labelled “Photo montage · Illustrative example”).
+- **Images:** the six workshop boards are fully synthetic (procedurally rendered, labelled “Simulated workshop · Illustrative example”; no real institution, logo, person or workshop content). The opening and final scenes are photo montages on top of the author’s own flipchart photograph (labelled “Photo montage · Illustrative example”).
 - localStorage can be unavailable (private mode, blocked storage). The app then shows a hint and still works; use JSON export to keep results.
 - The `.ics` export uses local time without a time zone (floating time).
 - All names, comments and tasks at first load are **demo data** and are marked as such.
@@ -84,7 +84,7 @@ No analytics, no external requests, no fonts or scripts from CDNs. Nothing typed
 
 - [x] Vertical storytelling, 10 chapters, smooth scrolling, clickable next arrows, chapter rail, chapter overview menu, progress indicator
 - [x] Scroll-triggered animations, reduced-motion support, keyboard navigation, focus styles
-- [x] Nine photographs (opening + final montage, 7 synthetic boards) in one shared gallery/lightbox with prev/next, counter, keyboard, close; all clearly labelled as simulated
+- [x] Opening and final photo montage in their chapters; six synthetic board photographs in one shared gallery/lightbox (used by every photo button and the thumbnail strip) with prev/next, counter, keyboard, close; all clearly labelled as simulated
 - [x] Seven separate cards; six clickable dimensions; cards animate from the photo into digital objects
 - [x] MADE → MAKE transformation; I → WE transformation; I → WE in the stakeholder network
 - [x] Interactive PDCA cycle; Strategy Choice Cascade with three contexts; coherence architecture; position check (think / actual) in every card panel; fact check; classification aid; strategy kernel editor; vocabulary check
@@ -103,7 +103,7 @@ No analytics, no external requests, no fonts or scripts from CDNs. Nothing typed
 Run in a Chromium-based browser pane (desktop 1400×880 and mobile 375×812):
 
 - All chapters render, no console errors; next arrows and keyboard navigation move between chapters.
-- Capture animation runs and replays; gallery opens all 9 synthetic images; prev/next/arrow keys/Esc verified; every `<img>` has `naturalWidth > 0` (server version and standalone).
+- Capture animation runs and replays; every photo button and thumbnail opens the same 6-image gallery; prev/next/arrow keys/Esc verified; every `<img>` has `naturalWidth > 0` (server version and standalone).
 - Card detachment animation; each of the six dimensions opens; PDCA segments, cascade tabs, fact check (add / cycle status / delete), position sliders with gap text and gap → task, coherence toggle, classifier, glossary respond; annotation and task added inside a card panel appear in chapter 04 and in the matrix; chapter 04 stages count up, open their detail view and cycle decisions (Pitch and Workshop mode, DE and EN).
 - Annotation added → edited → persisted across reload → deleted; decision state changed.
 - Work package edited (deadline) → readiness switches to “Next phase prepared”; work package added; reset restores demo data.
@@ -117,7 +117,7 @@ Not tested: Safari/Firefox/iOS devices, screen readers end-to-end, very long rea
 ## Rebuilding the images and the standalone file
 
 ```bash
-python3 tools/make_synthetic.py          # all images; or e.g. `1 2 open final`
+python3 tools/make_synthetic.py          # the six boards; or e.g. `1 6`
 python3 tools/build_standalone.py         # single file, every asset embedded as data: URI
 ```
 If the opening scene changes, copy the boxes printed by the renderer (also in `assets/scenes/opening-sentence.json`) into `BOXES` in `index.html`.

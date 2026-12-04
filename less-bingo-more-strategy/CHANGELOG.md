@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-04 · Six synthetic workshop photographs (final image assets)
+
+Only image assets and the references needed to show them were changed — no change to texts, frameworks, comments, matrix, follow-up logic, modes, typography, colours or animations.
+
+- **Six new synthetic photographs** of one fictitious hospital leadership retreat (`assets/workshop-board-01…06.jpg` + thumbnails), rendered by `tools/make_synthetic.py`: same seminar room (wall, window, floor), moderation boards / flipcharts / kraft paper, coloured cards and sticky notes, felt-tip handwriting, pins, natural shadows, varied camera angles, out-of-focus table with cup, marker and handout in the foreground, phone-camera look (lens distortion, chromatic aberration, sensor noise, tone curve). Discreet in-image mark “Synthetisches Beispiel · Synthetic example”. Card texts exactly as specified (B01 Leadership & Accountability … B06 Strategic Alignment & Next Steps incl. “Das nehmen wir ins nächste Meeting mit” and “Next steps: Define next steps.”); deliberately without KPIs, owners, deliverables or targets. Illustrative, literature-informed phrasing — no invented studies or frequencies.
+- **One gallery everywhere:** the lightbox now holds exactly these six images (previously 9 entries: opening montage, 7 boards, final montage). All photo buttons (“View workshop photograph / Workshopfoto ansehen” ×2, “Explore workshop gallery / Beispiel-Workshop ansehen” ×2), the thumbnail strip, the lightbox thumbnails and the print gallery use it. Opening and final montage stay unchanged in their chapters (and in the capture animation / master-prompt input graphic).
+- Removed: the previous seven boards `assets/workshop/board-01…07.jpg` (synthetic, superseded).
+- Note: rendered procedurally (no generative image model is available in this environment) — photographic in look, but a trained eye will recognise them as renderings.
+
 ## 2026-12-04 · Card workspace restored, chapter 04 made interactive, plainer German
 
 **Why:** annotations and the “where we think we are / where we actually are” sliders were still in the code but hidden (sliders only in card 3, annotation editing only in Workshop mode) — in Pitch mode they looked lost.
